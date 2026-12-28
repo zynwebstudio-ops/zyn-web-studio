@@ -14,7 +14,7 @@ export const BrowserMockup: React.FC<BrowserMockupProps> = ({
   imageUrl,
   title = 'Website design preview',
 }) => {
-  const heightClass = expanded ? 'h-72 sm:h-80' : 'h-52 sm:h-56';
+  const heightClass = expanded ? 'h-72 sm:h-96' : 'h-56 sm:h-60';
 
   return (
     <div className="w-full overflow-hidden rounded-t-xl bg-slate-100 border-b border-slate-200 select-none">

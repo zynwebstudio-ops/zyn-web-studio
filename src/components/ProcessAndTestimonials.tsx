@@ -11,7 +11,7 @@ export const ProcessAndTestimonials: React.FC = () => {
   const { reviews, packages, addReview, buildWhatsAppLink } = useStudioStore();
   const [author, setAuthor] = useState('');
   const [business, setBusiness] = useState('');
-  const [projectType, setProjectType] = useState(packages[1]?.name || 'Business Website');
+  const [projectType, setProjectType] = useState(packages[1]?.name || 'Standard Plan');
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');

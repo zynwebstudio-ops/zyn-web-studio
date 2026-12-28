@@ -14,8 +14,8 @@ import {
 } from '../data/studioData';
 
 const KEYS = {
-  projects: 'zyn_studio_projects_v1',
-  packages: 'zyn_studio_packages_v1',
+  projects: 'zyn_studio_projects_v2',
+  packages: 'zyn_studio_packages_v2',
   inquiries: 'zyn_studio_inquiries_v1',
   reviews: 'zyn_web_studio_reviews_v1',
   settings: 'zyn_studio_settings_v1',
