@@ -12,7 +12,6 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({
   prompt: 'select_account',
-  login_hint: ALLOWED_ADMIN_EMAIL,
 });
 
 export function isAuthorizedAdminEmail(email: string | null | undefined, emailVerified?: boolean): boolean {

@@ -3,11 +3,12 @@ import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import { ArrowLeft, Loader2, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studioData';
 import {
-  ALLOWED_ADMIN_EMAIL,
   auth,
   googleProvider,
   isAuthorizedAdminEmail,
 } from '../lib/firebase';
+
+const ADMIN_EMAIL_HINT = 'zy***@gmail.com';
 
 interface AdminLoginGateProps {
   onBackToSite: () => void;
@@ -55,7 +56,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onBackToSite, ch
       } else {
         const rejectedEmail = user.email || 'this account';
         setAuthorizedEmail(null);
-        setError(`Access denied (${rejectedEmail}). Sirf ${ALLOWED_ADMIN_EMAIL} se login ki ijazat hai.`);
+        setError(`Access denied (${rejectedEmail}). Sirf authorized account (${ADMIN_EMAIL_HINT}) se login ki ijazat hai.`);
         void signOut(auth);
       }
       setAuthReady(true);
@@ -74,7 +75,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onBackToSite, ch
         const rejectedEmail = user.email || 'this account';
         await signOut(auth);
         setAuthorizedEmail(null);
-        setError(`Access denied (${rejectedEmail}). Sirf ${ALLOWED_ADMIN_EMAIL} se login ki ijazat hai.`);
+        setError(`Access denied (${rejectedEmail}). Sirf authorized account (${ADMIN_EMAIL_HINT}) se login ki ijazat hai.`);
       } else {
         setAuthorizedEmail(user.email);
       }
@@ -139,8 +140,8 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onBackToSite, ch
           <div className="flex items-start gap-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-3.5 text-xs text-[#1E3A8A] leading-relaxed">
             <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#0077E6]" />
             <span>
-              Sirf <strong className="font-semibold">{ALLOWED_ADMIN_EMAIL}</strong> ke verified
-              Google account se hi Admin Panel open hoga.
+              Sirf authorized admin account (<strong className="font-semibold">{ADMIN_EMAIL_HINT}</strong>)
+              se hi Admin Panel open hoga.
             </span>
           </div>
 
