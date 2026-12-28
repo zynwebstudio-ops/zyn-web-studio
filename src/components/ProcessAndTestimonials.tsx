@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, MessageSquarePlus, Send, Star } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronUp, MessageSquarePlus, Send, Star } from 'lucide-react';
 import { ClientReview, PROCESS_STEPS } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { WhatsAppSolidIcon } from './Icons';
@@ -14,6 +14,10 @@ export const ProcessAndTestimonials: React.FC = () => {
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
   const [lastSubmitted, setLastSubmitted] = useState<ClientReview | null>(null);
+  const [showAllReviews, setShowAllReviews] = useState(false);
+
+  const visibleReviews = showAllReviews ? reviews : reviews.slice(0, 2);
+  const hiddenCount = Math.max(0, reviews.length - 2);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -101,8 +105,8 @@ export const ProcessAndTestimonials: React.FC = () => {
                 </h2>
                 <div className="w-16 h-[2px] bg-[#2D7DFF]" />
                 <p className="text-neutral-400 text-sm sm:text-base leading-relaxed pt-1">
-                  We do not publish fake reviews. Worked with ZYN WEB STUDIO? Share your honest
-                  feedback using the review form.
+                  Client feedback from our recent website projects. Worked with us? Share your
+                  experience using the form.
                 </p>
               </div>
 
@@ -119,10 +123,10 @@ export const ProcessAndTestimonials: React.FC = () => {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {reviews.map((item) => (
+                  {visibleReviews.map((item) => (
                     <figure
                       key={item.id}
-                      className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 space-y-4"
+                      className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 space-y-3.5"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div
@@ -140,13 +144,15 @@ export const ProcessAndTestimonials: React.FC = () => {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-neutral-500 tabular-nums">
-                          {item.createdAt}
-                        </span>
+                        {item.createdAt && (
+                          <span className="text-xs text-neutral-500 tabular-nums">
+                            {item.createdAt}
+                          </span>
+                        )}
                       </div>
 
                       <blockquote className="text-sm sm:text-[15px] text-neutral-200 leading-relaxed">
-                        “{item.comment}”
+                        {item.comment}
                       </blockquote>
 
                       <figcaption className="pt-3 border-t border-white/10 text-xs text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -159,11 +165,29 @@ export const ProcessAndTestimonials: React.FC = () => {
                             <span>{item.business}</span>
                           </>
                         )}
-                        <span aria-hidden="true">·</span>
-                        <span className="text-[#2D7DFF] font-medium">{item.projectType}</span>
                       </figcaption>
                     </figure>
                   ))}
+
+                  {hiddenCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllReviews((prev) => !prev)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0A0A0A] hover:bg-[#2D7DFF]/15 border border-white/15 hover:border-[#2D7DFF] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      {showAllReviews ? (
+                        <>
+                          <ChevronUp className="w-4 h-4 text-[#2D7DFF]" />
+                          <span>Show Less Reviews</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="w-4 h-4 text-[#2D7DFF]" />
+                          <span>View All Reviews ({reviews.length})</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
               )}
             </div>

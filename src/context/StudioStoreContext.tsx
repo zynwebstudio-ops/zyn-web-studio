@@ -16,6 +16,7 @@ import {
 import {
   ClientReview,
   ContactInquiry,
+  DEFAULT_CLIENT_REVIEWS,
   DEFAULT_STUDIO_SETTINGS,
   InquiryStatus,
   InvoiceStatus,
@@ -39,7 +40,7 @@ const KEYS = {
   projects: 'zyn_studio_projects_v2',
   packages: 'zyn_studio_packages_v2',
   inquiries: 'zyn_studio_inquiries_v1',
-  reviews: 'zyn_web_studio_reviews_v1',
+  reviews: 'zyn_web_studio_reviews_v2',
   settings: 'zyn_studio_settings_v1',
   invoices: 'zyn_studio_invoices_v1',
 } as const;
@@ -126,7 +127,7 @@ export const StudioStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     readStorage<ContactInquiry[]>(KEYS.inquiries, [])
   );
   const [reviews, setReviews] = useState<ClientReview[]>(() =>
-    readStorage<ClientReview[]>(KEYS.reviews, [])
+    readStorage<ClientReview[]>(KEYS.reviews, DEFAULT_CLIENT_REVIEWS)
   );
   const [invoices, setInvoices] = useState<SavedInvoice[]>(() =>
     readStorage<SavedInvoice[]>(KEYS.invoices, [])
@@ -193,7 +194,10 @@ export const StudioStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
               createdAt: String(data.createdAtLabel ?? ''),
             };
           });
-          setReviews(remoteReviews);
+          setReviews((prev) => {
+            const seen = new Set(remoteReviews.map((r) => r.id));
+            return [...remoteReviews, ...prev.filter((r) => !seen.has(r.id))];
+          });
         }
       } catch (error) {
         console.warn('Could not load remote reviews:', error);

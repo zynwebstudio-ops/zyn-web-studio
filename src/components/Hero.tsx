@@ -17,7 +17,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden bg-black border-b border-white/10 min-h-[calc(100svh-72px)] flex items-center"
+      className="relative w-full overflow-hidden bg-black border-b border-white/10 flex items-center"
     >
       {/* Background workspace photo (no person/face) fading seamlessly into pure black */}
       <div className="absolute inset-0 pointer-events-none select-none">
@@ -38,7 +38,7 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 sm:pt-18 sm:pb-12 lg:pt-20 lg:pb-12">
         <div className="max-w-2xl space-y-6">
           {/* ZYN Logo + Brand Kicker */}
           <div className="inline-flex items-center gap-3">
@@ -90,7 +90,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Subtle bottom metadata matching reference aesthetic */}
-        <div className="mt-16 sm:mt-20 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-400">
+        <div className="mt-10 sm:mt-12 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-400">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>Fast Delivery</span>
             <span className="text-[#2D7DFF]" aria-hidden="true">•</span>

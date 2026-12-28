@@ -242,6 +242,63 @@ export interface ClientReview {
   createdAt: string;
 }
 
+export const DEFAULT_CLIENT_REVIEWS: ClientReview[] = [
+  {
+    id: 'rev-hamza-jhelum',
+    author: 'Hamza - Jhelum',
+    projectType: 'Business Website',
+    rating: 5,
+    comment:
+      'Yar me ne pehle 2 bandon se kaam karwaya tha paisay zaya hogaye in se karwaya to kaam hogya trusted hain',
+    createdAt: '',
+  },
+  {
+    id: 'rev-usman-islamabad',
+    author: 'Usman - Islamabad',
+    projectType: 'Business Website',
+    rating: 5,
+    comment:
+      'Rate bhi munasib tha or kaam bhi saaf suthra kia Whatsapp pe reply bhi jaldi dete hain',
+    createdAt: '',
+  },
+  {
+    id: 'rev-ayesha-faisalabad',
+    author: 'Ayesha - Faisalabad',
+    projectType: 'Boutique Page',
+    rating: 5,
+    comment:
+      'Mujhe apne boutique ke liye page chahiye tha inhon ne bohot pyara bana ke dia customer ko bohot pasand aya',
+    createdAt: '',
+  },
+  {
+    id: 'rev-ali-raza-gujranwala',
+    author: 'Ali Raza - Gujranwala',
+    projectType: 'Standard Plan',
+    rating: 5,
+    comment:
+      'Kaam 5 din me hogya tha jesa bola tha wesa hi bana ke dia shukriya bhai',
+    createdAt: '',
+  },
+  {
+    id: 'rev-sana-hyderabad',
+    author: 'Sana - Hyderabad',
+    projectType: 'Parlour Website',
+    rating: 5,
+    comment:
+      'Meri parlour ke liye website banai ab customer whatsapp pe hi order kar lete hain bohat asani hogayi',
+    createdAt: '',
+  },
+  {
+    id: 'rev-noman-abbottabad',
+    author: 'Noman - Abbottabad',
+    projectType: 'Business Website',
+    rating: 5,
+    comment:
+      'Website bohot fast chalti hai mobile pe bhi sahi khulti hai mujhe to bohot pasand ayi',
+    createdAt: '',
+  },
+];
+
 export const PROCESS_STEPS = [
   {
     step: '01',
