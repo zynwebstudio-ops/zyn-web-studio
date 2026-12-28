@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Clock, CheckCircle2, Send } from 'lucide-react';
+import { CheckCircle2, Clock, Mail, Send } from 'lucide-react';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
@@ -21,7 +21,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
   const { openOrderTerms } = useTermsGate();
   const defaultPackage = packages[1]
     ? `${packages[1].name} - ${packages[1].price}`
-    : 'Business Website - Rs. 15,000';
+    : 'STANDARD PLAN - Rs. 15,000';
   const [form, setForm] = useState<FormState>({
     name: '',
     phone: '',
@@ -91,25 +91,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
   )}&body=${encodeURIComponent(buildInquiryText())}`;
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-16 sm:py-24 bg-black text-white scroll-mt-16">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Studio Contact Details */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <h2
-                className="font-display font-bold text-slate-900 tracking-tight"
-                style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
-              >
+              <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
+                Contact
+              </p>
+              <h2 className="font-display font-extrabold text-white tracking-tight text-[clamp(1.75rem,3vw,2.5rem)] text-balance">
                 Start Your Website Project Today
               </h2>
-              <p className="text-slate-600 text-base leading-relaxed">
-                Send your requirements using the form or message us directly on WhatsApp. We reply
-                quickly with timelines and sample layouts.
+              <div className="w-16 h-[2px] bg-[#2D7DFF]" />
+              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed pt-1">
+                Send your requirements using the form or message our team directly on WhatsApp. We
+                reply quickly with timelines and sample layouts.
               </p>
             </div>
 
-            <div className="space-y-5 pt-2 border-t border-slate-200">
+            <div className="space-y-5 pt-4 border-t border-white/10">
               <button
                 type="button"
                 onClick={() =>
@@ -122,36 +123,38 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                 }
                 className="flex items-start gap-4 group text-left cursor-pointer"
               >
-                <span className="w-11 h-11 rounded-xl bg-[#22C55E]/10 text-[#16A34A] flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-xl bg-[#2D7DFF]/15 border border-[#2D7DFF]/30 text-[#2D7DFF] flex items-center justify-center shrink-0 group-hover:bg-[#2D7DFF] group-hover:text-white transition-colors">
                   <WhatsAppSolidIcon className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-medium text-slate-500">WhatsApp (Fastest Reply)</div>
-                  <div className="font-display font-bold text-base text-slate-900 group-hover:text-[#16A34A] transition-colors tabular-nums">
+                  <div className="text-xs font-medium text-neutral-400">
+                    WhatsApp (Fastest Reply)
+                  </div>
+                  <div className="font-display font-bold text-base text-white group-hover:text-[#2D7DFF] transition-colors tabular-nums">
                     {settings.phoneDisplay}
                   </div>
                 </div>
               </button>
 
               <a href={`mailto:${settings.email}`} className="flex items-start gap-4 group">
-                <span className="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-[#2D7DFF] flex items-center justify-center shrink-0 group-hover:bg-[#2D7DFF] group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-xs font-medium text-slate-500">Email</div>
-                  <div className="font-display font-bold text-base text-slate-900 group-hover:text-[#0080F6] transition-colors break-all">
+                  <div className="text-xs font-medium text-neutral-400">Email</div>
+                  <div className="font-display font-bold text-base text-white group-hover:text-[#2D7DFF] transition-colors break-all">
                     {settings.email}
                   </div>
                 </div>
               </a>
 
               <div className="flex items-start gap-4">
-                <span className="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-[#2D7DFF] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-medium text-slate-500">Delivery Turnaround</div>
-                  <div className="font-display font-bold text-base text-slate-900">
+                  <div className="text-xs font-medium text-neutral-400">Delivery Turnaround</div>
+                  <div className="font-display font-bold text-base text-white">
                     1–7 Working Days
                   </div>
                 </div>
@@ -159,22 +162,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
             </div>
           </div>
 
-          {/* Right Column: Validated Lead Capture Form */}
-          <div className="lg:col-span-7 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8">
+          {/* Right Column: Dark Validated Lead Capture Form */}
+          <div className="lg:col-span-7 bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 sm:p-8">
             {submitted ? (
               <div className="space-y-5 py-4">
-                <div className="w-12 h-12 rounded-full bg-[#22C55E]/15 text-[#16A34A] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[#2D7DFF]/15 border border-[#2D7DFF]/30 text-[#2D7DFF] flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div className="space-y-1.5">
-                  <h3 className="font-display font-bold text-2xl text-slate-900">
+                  <h3 className="font-display font-bold text-2xl text-white">
                     Inquiry Ready to Send
                   </h3>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Thank you, <span className="font-semibold text-slate-900">{form.name}</span>.
-                    Your details for{' '}
-                    <span className="font-semibold text-slate-900">{form.packageName}</span> are
-                    prepared. Send them directly on WhatsApp or Email below for the fastest response.
+                  <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                    Thank you, <span className="font-semibold text-white">{form.name}</span>. Your
+                    details for <span className="font-semibold text-white">{form.packageName}</span>{' '}
+                    are prepared. Send them directly on WhatsApp or Email below for the fastest
+                    response.
                   </p>
                 </div>
 
@@ -182,12 +185,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                   <button
                     type="button"
                     onClick={() =>
-                      openOrderTerms(
-                        buildWhatsAppLink(buildInquiryText()),
-                        form.packageName
-                      )
+                      openOrderTerms(buildWhatsAppLink(buildInquiryText()), form.packageName)
                     }
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <WhatsAppSolidIcon className="w-4 h-4 shrink-0" />
                     <span>Send via WhatsApp</span>
@@ -195,7 +195,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
 
                   <a
                     href={mailtoUrl}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-white/25 hover:border-[#2D7DFF] text-white text-sm font-semibold transition-colors"
                   >
                     <Mail className="w-4 h-4 shrink-0" />
                     <span>Send via Email</span>
@@ -214,7 +214,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                       message: '',
                     });
                   }}
-                  className="text-sm font-medium text-[#0080F6] hover:underline cursor-pointer"
+                  className="text-sm font-medium text-[#2D7DFF] hover:underline cursor-pointer"
                 >
                   Submit another inquiry
                 </button>
@@ -223,8 +223,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="name" className="block text-sm font-medium text-slate-800">
-                      Full Name <span className="text-red-600">*</span>
+                    <label htmlFor="name" className="block text-sm font-medium text-neutral-200">
+                      Full Name <span className="text-[#2D7DFF]">*</span>
                     </label>
                     <input
                       id="name"
@@ -233,13 +233,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                       value={form.name}
                       onChange={handleChange}
                       placeholder="e.g. Ali Raza"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="phone" className="block text-sm font-medium text-slate-800">
-                      WhatsApp Number <span className="text-red-600">*</span>
+                    <label htmlFor="phone" className="block text-sm font-medium text-neutral-200">
+                      WhatsApp Number <span className="text-[#2D7DFF]">*</span>
                     </label>
                     <input
                       id="phone"
@@ -248,14 +248,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="e.g. 03001234567"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm tabular-nums focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm tabular-nums focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="email" className="block text-sm font-medium text-slate-800">
+                    <label htmlFor="email" className="block text-sm font-medium text-neutral-200">
                       Email Address (Optional)
                     </label>
                     <input
@@ -265,14 +265,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                       value={form.email}
                       onChange={handleChange}
                       placeholder="you@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="packageName"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-neutral-200"
                     >
                       Select Package
                     </label>
@@ -281,24 +281,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                       name="packageName"
                       value={form.packageName}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     >
                       {packages.map((pkg) => {
                         const label = `${pkg.name} - ${pkg.price}`;
                         return (
-                          <option key={pkg.id} value={label}>
+                          <option key={pkg.id} value={label} className="bg-black text-white">
                             {label}
                           </option>
                         );
                       })}
-                      <option value="Custom Website Package">Custom Website Package</option>
+                      <option value="Custom Website Package" className="bg-black text-white">
+                        Custom Website Package
+                      </option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="message" className="block text-sm font-medium text-slate-800">
-                    Tell Us About Your Business <span className="text-red-600">*</span>
+                  <label htmlFor="message" className="block text-sm font-medium text-neutral-200">
+                    Tell Us About Your Business <span className="text-[#2D7DFF]">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -307,19 +309,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Share your business type, pages needed, or any website style you like..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm resize-y focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm resize-y focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm font-medium text-red-600">
+                  <p role="alert" className="text-sm font-medium text-red-400">
                     {error}
                   </p>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#0080F6] hover:bg-[#006AD1] text-white text-sm sm:text-base font-semibold transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-sm sm:text-base font-semibold transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4 shrink-0" />
                   <span>Submit Project Inquiry</span>

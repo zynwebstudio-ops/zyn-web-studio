@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Portfolio } from './components/Portfolio';
 import { Pricing } from './components/Pricing';
 import { ExtraServices } from './components/ExtraServices';
+import { Portfolio } from './components/Portfolio';
+import { AboutSection } from './components/AboutSection';
 import { ProcessAndTestimonials } from './components/ProcessAndTestimonials';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -63,13 +64,14 @@ export default function App() {
             )}
           </AdminLoginGate>
         ) : (
-          <div className="min-h-screen flex flex-col bg-white text-slate-900">
+          <div className="min-h-screen flex flex-col bg-black text-white">
             <Header />
-            <main className="flex-1">
+            <main className="flex-1 bg-black">
               <Hero />
-              <Portfolio />
               <Pricing onSelectPackageForForm={handleSelectPackageForForm} />
               <ExtraServices />
+              <Portfolio />
+              <AboutSection />
               <ProcessAndTestimonials />
               <ContactSection selectedPackage={selectedPackage} />
             </main>

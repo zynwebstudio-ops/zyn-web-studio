@@ -17,12 +17,12 @@ export const BrowserMockup: React.FC<BrowserMockupProps> = ({
   const heightClass = expanded ? 'h-72 sm:h-96' : 'h-56 sm:h-60';
 
   return (
-    <div className="w-full overflow-hidden rounded-t-xl bg-slate-100 border-b border-slate-200 select-none">
+    <div className="w-full overflow-hidden rounded-t-xl bg-black border-b border-white/10 select-none">
       {/* Clean minimalist frame header without any URL or link */}
-      <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-900/95">
-        <span className="w-2 h-2 rounded-full bg-slate-600" />
-        <span className="w-2 h-2 rounded-full bg-slate-600" />
-        <span className="w-2 h-2 rounded-full bg-slate-600" />
+      <div className="flex items-center gap-1.5 px-3 py-2 bg-[#111111] border-b border-white/5">
+        <span className="w-2 h-2 rounded-full bg-neutral-600" />
+        <span className="w-2 h-2 rounded-full bg-neutral-600" />
+        <span className="w-2 h-2 rounded-full bg-neutral-600" />
       </div>
 
       {/* Rendered miniature website screen or custom uploaded design image */}

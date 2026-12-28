@@ -31,7 +31,8 @@ const EXTRA_SERVICES: ExtraServiceItem[] = [
       'Google Map pe apni shop ka naam, photo, number aur timing lagwayen. Taake customer Google pe aapko asani se dhoond sake.',
     price: 'Rs. 2,000',
     period: 'One Time',
-    whatsappText: 'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe GOOGLE BUSINESS PROFILE (Rs. 2,000 / One Time) service chahiye. Please details share karein.',
+    whatsappText:
+      'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe GOOGLE BUSINESS PROFILE (Rs. 2,000 / One Time) service chahiye. Please details share karein.',
     icon: MapPin,
   },
   {
@@ -41,7 +42,8 @@ const EXTRA_SERVICES: ExtraServiceItem[] = [
       'Website ko Google pe upar lane ke liye Advance SEO. Title, Keywords aur Google Search me aane ki poori setting.',
     price: 'Rs. 5,000',
     period: 'One Time',
-    whatsappText: 'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe ADVANCE SEO (Rs. 5,000 / One Time) service chahiye. Please details share karein.',
+    whatsappText:
+      'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe ADVANCE SEO (Rs. 5,000 / One Time) service chahiye. Please details share karein.',
     icon: Search,
   },
   {
@@ -51,7 +53,8 @@ const EXTRA_SERVICES: ExtraServiceItem[] = [
       'Apne business ke liye professional logo banwayen. 2-3 designs dekh ke pasand karein. Ye kisi plan me free nahi hai.',
     price: 'Rs. 1,500',
     period: 'One Time',
-    whatsappText: 'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe LOGO DESIGN (Rs. 1,500 / One Time) service chahiye. Please details share karein.',
+    whatsappText:
+      'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe LOGO DESIGN (Rs. 1,500 / One Time) service chahiye. Please details share karein.',
     icon: Palette,
   },
   {
@@ -61,7 +64,8 @@ const EXTRA_SERVICES: ExtraServiceItem[] = [
       'Website kharab ho to theek karenge, choti changes karenge, website ko safe rakhenge.',
     price: 'Rs. 2,000',
     period: 'Month',
-    whatsappText: 'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe MONTHLY MAINTENANCE (Rs. 2,000 / Month) service chahiye. Please details share karein.',
+    whatsappText:
+      'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe MONTHLY MAINTENANCE (Rs. 2,000 / Month) service chahiye. Please details share karein.',
     icon: Wrench,
   },
   {
@@ -71,7 +75,8 @@ const EXTRA_SERVICES: ExtraServiceItem[] = [
       'Facebook + Instagram page professional tareeqe se bana ke dein ge, logo aur cover ke saath.',
     price: 'Rs. 2,000',
     period: 'One Time',
-    whatsappText: 'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe SOCIAL MEDIA PAGE SETUP (Rs. 2,000 / One Time) service chahiye. Please details share karein.',
+    whatsappText:
+      'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe SOCIAL MEDIA PAGE SETUP (Rs. 2,000 / One Time) service chahiye. Please details share karein.',
     icon: Share2,
   },
   {
@@ -116,18 +121,19 @@ export const ExtraServices: React.FC = () => {
   return (
     <section
       id="extra-services"
-      className="py-16 sm:py-24 bg-[#070B12] text-white border-b border-white/10"
+      className="py-16 sm:py-24 bg-black text-white border-b border-white/10 scroll-mt-16"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading & Clear Separate-Charge Notice */}
         <div className="max-w-2xl mx-auto text-center space-y-3 mb-12 sm:mb-14">
-          <p className="text-xs font-semibold tracking-wider text-[#38A3FF] uppercase">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
             Paid Add-Ons
           </p>
-          <h2 className="font-display font-bold text-white tracking-tight text-[clamp(1.75rem,3.2vw,2.5rem)] text-balance">
+          <h2 className="font-display font-extrabold text-white tracking-tight text-[clamp(1.75rem,3.2vw,2.5rem)] text-balance">
             Extra Services
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <div className="w-16 h-[2px] bg-[#2D7DFF] mx-auto" />
+          <p className="text-neutral-400 text-sm sm:text-base leading-relaxed pt-1">
             Ye services website ke package me shamil nahi hain, inke alag charges hain.
           </p>
         </div>
@@ -139,14 +145,14 @@ export const ExtraServices: React.FC = () => {
             return (
               <article
                 key={service.id}
-                className="group rounded-2xl p-6 sm:p-7 bg-[#0D131F] border border-white/10 hover:border-[#0080F6]/70 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#0080F6]/10"
+                className="group rounded-2xl p-6 sm:p-7 bg-[#0A0A0A] border border-white/10 hover:border-[#2D7DFF]/70 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#2D7DFF]/10"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-[#0080F6]/15 text-[#38A3FF] border border-[#0080F6]/30 group-hover:bg-[#0080F6] group-hover:text-white transition-colors">
+                    <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-[#2D7DFF]/12 text-[#2D7DFF] border border-[#2D7DFF]/30 group-hover:bg-[#2D7DFF] group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-xs font-medium text-slate-500 tabular-nums">
+                    <span className="text-xs font-medium text-neutral-500 tabular-nums">
                       0{index + 1}
                     </span>
                   </div>
@@ -155,7 +161,7 @@ export const ExtraServices: React.FC = () => {
                     <h3 className="font-display font-bold text-base sm:text-[17px] tracking-tight text-white">
                       {service.title}
                     </h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">
+                    <p className="text-sm text-neutral-400 leading-relaxed">
                       {service.description}
                     </p>
                   </div>
@@ -166,7 +172,7 @@ export const ExtraServices: React.FC = () => {
                     <span className="font-display text-2xl xl:text-[1.75rem] font-extrabold text-white tracking-tight whitespace-nowrap">
                       {service.price}
                     </span>
-                    <span className="text-xs font-medium text-slate-400 whitespace-nowrap">
+                    <span className="text-xs font-medium text-neutral-400 whitespace-nowrap">
                       / {service.period}
                     </span>
                   </div>
@@ -179,7 +185,7 @@ export const ExtraServices: React.FC = () => {
                         `${service.title} — ${service.price} / ${service.period}`
                       )
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <WhatsAppSolidIcon className="w-4 h-4 shrink-0" />
                     <span>Order Now</span>

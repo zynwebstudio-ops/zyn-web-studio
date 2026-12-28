@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
-import { Star, CheckCircle2, MessageSquarePlus, Send } from 'lucide-react';
-import {
-  ClientReview,
-  PROCESS_STEPS,
-} from '../data/studioData';
+import { CheckCircle2, MessageSquarePlus, Send, Star } from 'lucide-react';
+import { ClientReview, PROCESS_STEPS } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { WhatsAppSolidIcon } from './Icons';
 
@@ -53,18 +50,22 @@ export const ProcessAndTestimonials: React.FC = () => {
     `Review: ${review.comment}`;
 
   return (
-    <section id="testimonials" className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* How It Works */}
+    <section
+      id="testimonials"
+      className="py-16 sm:py-24 bg-black text-white border-b border-white/10 scroll-mt-16"
+    >
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* How It Works — Styled with circular #2D7DFF badges matching reference bottom panel */}
         <div>
           <div className="max-w-2xl space-y-2.5 mb-10">
-            <h2
-              className="font-display font-bold text-slate-900 tracking-tight"
-              style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
-            >
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
+              Process
+            </p>
+            <h2 className="font-display font-extrabold text-white tracking-tight text-[clamp(1.75rem,3vw,2.5rem)] text-balance">
               From Idea to Live Website in 3 Steps
             </h2>
-            <p className="text-slate-600 text-base leading-relaxed">
+            <div className="w-16 h-[2px] bg-[#2D7DFF]" />
+            <p className="text-neutral-400 text-sm sm:text-base leading-relaxed pt-1">
               No complicated process or endless delays—we handle design, mobile optimization, and
               WhatsApp setup smoothly.
             </p>
@@ -74,45 +75,44 @@ export const ProcessAndTestimonials: React.FC = () => {
             {PROCESS_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="bg-white border border-slate-200 rounded-xl p-6 space-y-3"
+                className="bg-[#0A0A0A] border border-white/10 hover:border-[#2D7DFF]/50 rounded-2xl p-6 sm:p-7 space-y-4 transition-colors"
               >
-                <div className="font-display text-sm font-bold text-[#0080F6] tabular-nums">
-                  {item.step}.
+                <div className="w-10 h-10 rounded-full bg-[#2D7DFF] text-white font-display text-sm font-bold flex items-center justify-center tabular-nums">
+                  {item.step}
                 </div>
-                <h3 className="font-display font-bold text-lg text-slate-900">{item.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                <h3 className="font-display font-bold text-lg text-white">{item.title}</h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Real Client Review Submission Section (No fake reviews) */}
-        <div className="pt-14 border-t border-slate-200">
+        <div className="pt-14 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left: Heading + Submitted Reviews (or honest empty state) */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-2.5">
-                <h2
-                  className="font-display font-bold text-slate-900 tracking-tight"
-                  style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
-                >
+                <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
+                  Testimonials
+                </p>
+                <h2 className="font-display font-extrabold text-white tracking-tight text-[clamp(1.75rem,3vw,2.5rem)] text-balance">
                   Client Reviews
                 </h2>
-                <p className="text-slate-600 text-base leading-relaxed">
+                <div className="w-16 h-[2px] bg-[#2D7DFF]" />
+                <p className="text-neutral-400 text-sm sm:text-base leading-relaxed pt-1">
                   We do not publish fake reviews. Worked with ZYN WEB STUDIO? Share your honest
                   feedback using the review form.
                 </p>
               </div>
 
               {reviews.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-8 space-y-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#0080F6]/10 text-[#0080F6] flex items-center justify-center">
+                <div className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-8 space-y-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#2D7DFF]/15 border border-[#2D7DFF]/30 text-[#2D7DFF] flex items-center justify-center">
                     <MessageSquarePlus className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display font-bold text-lg text-slate-900">
-                    No reviews yet
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-display font-bold text-lg text-white">No reviews yet</h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed">
                     Be the first client to share your honest experience with your website design,
                     delivery time, and WhatsApp support.
                   </p>
@@ -122,30 +122,35 @@ export const ProcessAndTestimonials: React.FC = () => {
                   {reviews.map((item) => (
                     <figure
                       key={item.id}
-                      className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+                      className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 space-y-4"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
+                        <div
+                          className="flex items-center gap-0.5"
+                          aria-label={`${item.rating} out of 5 stars`}
+                        >
                           {[1, 2, 3, 4, 5].map((star) => (
                             <Star
                               key={star}
                               className={`w-4 h-4 ${
                                 star <= item.rating
-                                  ? 'fill-amber-400 text-amber-400'
-                                  : 'text-slate-200'
+                                  ? 'fill-[#2D7DFF] text-[#2D7DFF]'
+                                  : 'text-white/15'
                               }`}
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-slate-500 tabular-nums">{item.createdAt}</span>
+                        <span className="text-xs text-neutral-500 tabular-nums">
+                          {item.createdAt}
+                        </span>
                       </div>
 
-                      <blockquote className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                      <blockquote className="text-sm sm:text-[15px] text-neutral-200 leading-relaxed">
                         “{item.comment}”
                       </blockquote>
 
-                      <figcaption className="pt-3 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="font-display font-bold text-sm text-slate-900">
+                      <figcaption className="pt-3 border-t border-white/10 text-xs text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="font-display font-bold text-sm text-white">
                           {item.author}
                         </span>
                         {item.business && (
@@ -155,7 +160,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                           </>
                         )}
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#0080F6] font-medium">{item.projectType}</span>
+                        <span className="text-[#2D7DFF] font-medium">{item.projectType}</span>
                       </figcaption>
                     </figure>
                   ))}
@@ -163,22 +168,22 @@ export const ProcessAndTestimonials: React.FC = () => {
               )}
             </div>
 
-            {/* Right: Leave a Review Form */}
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+            {/* Right: Dark Leave a Review Form */}
+            <div className="lg:col-span-6 bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 sm:p-8">
               <div className="space-y-1.5 mb-6">
-                <h3 className="font-display font-bold text-xl text-slate-900">Write a Review</h3>
-                <p className="text-sm text-slate-600">
+                <h3 className="font-display font-bold text-xl text-white">Write a Review</h3>
+                <p className="text-sm text-neutral-400">
                   Rate your experience and send your feedback directly to our studio.
                 </p>
               </div>
 
               {lastSubmitted && (
-                <div className="mb-6 p-4 rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/25 space-y-3">
-                  <div className="flex items-start gap-2.5 text-sm text-slate-800">
-                    <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
+                <div className="mb-6 p-4 rounded-xl bg-[#2D7DFF]/12 border border-[#2D7DFF]/35 space-y-3">
+                  <div className="flex items-start gap-2.5 text-sm text-neutral-200">
+                    <CheckCircle2 className="w-5 h-5 text-[#2D7DFF] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-slate-900">Thank you for your review!</p>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="font-semibold text-white">Thank you for your review!</p>
+                      <p className="text-xs text-neutral-300 mt-0.5">
                         You can also send it directly on WhatsApp so we can feature it officially.
                       </p>
                     </div>
@@ -187,7 +192,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                     href={buildWhatsAppLink(buildReviewWhatsAppText(lastSubmitted))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-xs font-semibold transition-colors"
                   >
                     <WhatsAppSolidIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>Send Review on WhatsApp</span>
@@ -197,7 +202,7 @@ export const ProcessAndTestimonials: React.FC = () => {
 
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-medium text-slate-800">Your Rating</label>
+                  <label className="block text-sm font-medium text-neutral-200">Your Rating</label>
                   <div className="flex items-center gap-1" role="radiogroup" aria-label="Star rating">
                     {[1, 2, 3, 4, 5].map((value) => {
                       const active = value <= (hoverRating || rating);
@@ -211,17 +216,17 @@ export const ProcessAndTestimonials: React.FC = () => {
                           onClick={() => setRating(value)}
                           onMouseEnter={() => setHoverRating(value)}
                           onMouseLeave={() => setHoverRating(0)}
-                          className="p-1.5 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-md hover:bg-white/10 transition-colors cursor-pointer"
                         >
                           <Star
                             className={`w-6 h-6 transition-colors ${
-                              active ? 'fill-amber-400 text-amber-400' : 'text-slate-300'
+                              active ? 'fill-[#2D7DFF] text-[#2D7DFF]' : 'text-white/20'
                             }`}
                           />
                         </button>
                       );
                     })}
-                    <span className="ml-2 text-xs font-medium text-slate-500 tabular-nums">
+                    <span className="ml-2 text-xs font-medium text-neutral-400 tabular-nums">
                       {rating}/5
                     </span>
                   </div>
@@ -231,9 +236,9 @@ export const ProcessAndTestimonials: React.FC = () => {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="review-author"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-neutral-200"
                     >
-                      Your Name <span className="text-red-600">*</span>
+                      Your Name <span className="text-[#2D7DFF]">*</span>
                     </label>
                     <input
                       id="review-author"
@@ -244,14 +249,14 @@ export const ProcessAndTestimonials: React.FC = () => {
                         if (error) setError('');
                       }}
                       placeholder="Enter your name"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="review-business"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-neutral-200"
                     >
                       Business / School (Optional)
                     </label>
@@ -261,7 +266,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                       value={business}
                       onChange={(e) => setBusiness(e.target.value)}
                       placeholder="Your business name"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
                 </div>
@@ -269,7 +274,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="review-project"
-                    className="block text-sm font-medium text-slate-800"
+                    className="block text-sm font-medium text-neutral-200"
                   >
                     Website Type
                   </label>
@@ -277,23 +282,25 @@ export const ProcessAndTestimonials: React.FC = () => {
                     id="review-project"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                   >
                     {packages.map((pkg) => (
-                      <option key={pkg.id} value={pkg.name}>
+                      <option key={pkg.id} value={pkg.name} className="bg-black text-white">
                         {pkg.name}
                       </option>
                     ))}
-                    <option value="Custom Website">Custom Website</option>
+                    <option value="Custom Website" className="bg-black text-white">
+                      Custom Website
+                    </option>
                   </select>
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="review-comment"
-                    className="block text-sm font-medium text-slate-800"
+                    className="block text-sm font-medium text-neutral-200"
                   >
-                    Your Review <span className="text-red-600">*</span>
+                    Your Review <span className="text-[#2D7DFF]">*</span>
                   </label>
                   <textarea
                     id="review-comment"
@@ -304,19 +311,19 @@ export const ProcessAndTestimonials: React.FC = () => {
                       if (error) setError('');
                     }}
                     placeholder="Share your honest experience with ZYN WEB STUDIO..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm resize-y focus:border-[#0080F6] focus:outline-none focus:ring-2 focus:ring-[#0080F6]/20"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm resize-y focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm font-medium text-red-600">
+                  <p role="alert" className="text-sm font-medium text-red-400">
                     {error}
                   </p>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0080F6] hover:bg-[#006AD1] text-white text-sm font-semibold transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4 shrink-0" />
                   <span>Submit Review</span>

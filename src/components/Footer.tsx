@@ -11,64 +11,66 @@ export const Footer: React.FC = () => {
   const { openOrderTerms, openFullPolicy } = useTermsGate();
 
   return (
-    <footer className="bg-[#05070A] text-slate-300 border-t border-white/10">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <footer className="bg-black text-neutral-300 border-t border-white/10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-4">
             <a
-              href="#top"
-              className="inline-flex items-center gap-2.5 text-white font-display font-bold text-lg tracking-tight"
+              href="#home"
+              className="inline-flex items-center gap-2.5 text-white font-display font-extrabold text-lg tracking-widest uppercase"
             >
               <img
                 src={STUDIO_INFO.logoPath}
                 alt="ZYN WEB STUDIO logo"
                 referrerPolicy="no-referrer"
-                className="w-9 h-9 rounded-full object-cover bg-[#0080F6]"
+                className="w-9 h-9 rounded-full object-cover bg-[#2D7DFF] ring-1 ring-[#2D7DFF]/40"
               />
               <span>{STUDIO_INFO.name}</span>
             </a>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              Fast, mobile-friendly, and trusted websites designed for businesses, schools, and
-              online stores—delivered in 1–7 days.
+            <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
+              We are Zyn Web Studio - A team of designers &amp; developers building fast, modern,
+              and mobile-friendly websites for businesses, brands, and creators.
             </p>
             {/* Social media buttons are temporarily hidden. */}
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Links matching Header */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="font-display font-semibold text-sm text-white">Navigation</h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <h3 className="font-display font-semibold text-sm text-white uppercase tracking-wider">
+              Navigation
+            </h3>
+            <ul className="space-y-2.5 text-sm text-neutral-400">
               <li>
-                <a href="#portfolio" className="hover:text-white transition-colors">
-                  Portfolio
+                <a href="#home" className="hover:text-[#2D7DFF] transition-colors">
+                  Home
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="hover:text-white transition-colors">
-                  Service Pricing
+                <a href="#services" className="hover:text-[#2D7DFF] transition-colors">
+                  Services
                 </a>
               </li>
               <li>
-                <a href="#extra-services" className="hover:text-white transition-colors">
-                  Extra Services
+                <a href="#projects" className="hover:text-[#2D7DFF] transition-colors">
+                  Projects
                 </a>
               </li>
               <li>
-                <a href="#testimonials" className="hover:text-white transition-colors">
-                  Client Reviews
+                <a href="#about" className="hover:text-[#2D7DFF] transition-colors">
+                  About
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-white transition-colors">
-                  Contact Form
+                <a href="#contact" className="hover:text-[#2D7DFF] transition-colors">
+                  Contact
                 </a>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={openFullPolicy}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#2D7DFF] transition-colors cursor-pointer"
                 >
                   Terms &amp; Policies
                 </button>
@@ -78,8 +80,10 @@ export const Footer: React.FC = () => {
 
           {/* Contact Info */}
           <div className="md:col-span-4 space-y-3">
-            <h3 className="font-display font-semibold text-sm text-white">Contact</h3>
-            <ul className="space-y-3 text-sm text-slate-300">
+            <h3 className="font-display font-semibold text-sm text-white uppercase tracking-wider">
+              Contact
+            </h3>
+            <ul className="space-y-3 text-sm text-neutral-300">
               <li>
                 <button
                   type="button"
@@ -89,18 +93,18 @@ export const Footer: React.FC = () => {
                       'WhatsApp Inquiry'
                     )
                   }
-                  className="inline-flex items-center gap-2.5 hover:text-[#22C55E] transition-colors tabular-nums cursor-pointer"
+                  className="inline-flex items-center gap-2.5 hover:text-[#2D7DFF] transition-colors tabular-nums cursor-pointer"
                 >
-                  <WhatsAppSolidIcon className="w-4 h-4 text-[#22C55E] shrink-0" />
+                  <WhatsAppSolidIcon className="w-4 h-4 text-[#2D7DFF] shrink-0" />
                   <span>{settings.phoneDisplay}</span>
                 </button>
               </li>
               <li>
                 <a
                   href={`mailto:${settings.email}`}
-                  className="inline-flex items-center gap-2.5 hover:text-white transition-colors break-all"
+                  className="inline-flex items-center gap-2.5 hover:text-[#2D7DFF] transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-slate-400 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#2D7DFF] shrink-0" />
                   <span>{settings.email}</span>
                 </a>
               </li>
@@ -108,7 +112,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
           <p>© {year} {STUDIO_INFO.name}. All rights reserved.</p>
           <p>{settings.tagline}</p>
         </div>

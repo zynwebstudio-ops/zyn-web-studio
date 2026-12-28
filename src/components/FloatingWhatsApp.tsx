@@ -16,7 +16,7 @@ export const FloatingWhatsApp: React.FC = () => {
       onClick={() => openOrderTerms(url, 'WhatsApp Order / Inquiry')}
       aria-label={`Chat with ZYN WEB STUDIO on WhatsApp (${settings.phoneDisplay})`}
       title={`WhatsApp: ${settings.phoneDisplay}`}
-      className="fixed bottom-5 right-5 z-40 group inline-flex items-center gap-2 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white shadow-lg shadow-black/25 transition-transform duration-200 hover:scale-105 p-3.5 sm:px-4 sm:py-3 cursor-pointer"
+      className="fixed bottom-5 right-5 z-40 group inline-flex items-center gap-2 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white shadow-xl shadow-black/60 ring-1 ring-white/15 transition-transform duration-200 hover:scale-105 p-3.5 sm:px-4 sm:py-3 cursor-pointer"
     >
       <WhatsAppSolidIcon className="w-6 h-6 shrink-0" />
       <span className="hidden sm:inline text-sm font-semibold whitespace-nowrap">WhatsApp</span>
