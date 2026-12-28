@@ -6,6 +6,7 @@ import {
   Inbox,
   LayoutDashboard,
   LayoutGrid,
+  LogOut,
   Menu,
   Package,
   Pencil,
@@ -45,6 +46,8 @@ type AdminTab =
 
 interface AdminPanelProps {
   onBackToSite: () => void;
+  adminEmail?: string;
+  onSignOut?: () => void;
 }
 
 const PORTFOLIO_CATEGORIES: Array<Exclude<PortfolioCategory, 'All'>> = [
@@ -74,7 +77,11 @@ const NAV_ITEMS: Array<{ id: AdminTab; label: string; icon: React.FC<{ className
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
-export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToSite }) => {
+export const AdminPanel: React.FC<AdminPanelProps> = ({
+  onBackToSite,
+  adminEmail,
+  onSignOut,
+}) => {
   const {
     projects,
     packages,
@@ -430,6 +437,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToSite }) => {
             <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Back to Website</span>
           </button>
+
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
+              <span>Sign Out</span>
+            </button>
+          )}
+
+          {adminEmail && (
+            <p className="text-[11px] text-slate-400 text-center truncate pt-0.5" title={adminEmail}>
+              {adminEmail}
+            </p>
+          )}
         </div>
       </aside>
 

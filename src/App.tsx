@@ -9,6 +9,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { AdminPanel } from './components/AdminPanel';
+import { AdminLoginGate } from './components/AdminLoginGate';
 import { StudioStoreProvider } from './context/StudioStoreContext';
 import { TermsProvider } from './context/TermsContext';
 
@@ -52,7 +53,15 @@ export default function App() {
     <StudioStoreProvider>
       <TermsProvider>
         {isAdminRoute ? (
-          <AdminPanel onBackToSite={closeAdmin} />
+          <AdminLoginGate onBackToSite={closeAdmin}>
+            {({ adminEmail, onSignOut }) => (
+              <AdminPanel
+                onBackToSite={closeAdmin}
+                adminEmail={adminEmail}
+                onSignOut={onSignOut}
+              />
+            )}
+          </AdminLoginGate>
         ) : (
           <div className="min-h-screen flex flex-col bg-white text-slate-900">
             <Header />

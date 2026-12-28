@@ -1,0 +1,174 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'zynwebstudio@gmail.com';
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'phone', 'packageName', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'phone', 'email', 'packageName', 'message', 'status', 'createdAtLabel', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && isValidOptionalString(data, 'email', 160)
+        && data.packageName is string && data.packageName.size() >= 1 && data.packageName.size() <= 120
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 2000
+        && data.status in ['New', 'Contacted', 'Completed']
+        && isValidOptionalString(data, 'createdAtLabel', 40)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['author', 'projectType', 'rating', 'comment', 'createdAt'])
+        && data.keys().hasOnly(['author', 'business', 'projectType', 'rating', 'comment', 'createdAtLabel', 'createdAt'])
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 120
+        && isValidOptionalString(data, 'business', 120)
+        && data.projectType is string && data.projectType.size() >= 1 && data.projectType.size() <= 120
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 1 && data.comment.size() <= 1500
+        && isValidOptionalString(data, 'createdAtLabel', 40)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInvoice(data) {
+      return data.keys().hasAll(['invoiceNumber', 'totalAmount', 'discount', 'advancePaid', 'status', 'updatedAt'])
+        && data.keys().hasOnly([
+          'invoiceNumber', 'date', 'studioSubtitle', 'clientName', 'businessName',
+          'phone', 'address', 'websitePackage', 'extraServices', 'domain',
+          'deliveryDate', 'totalAmount', 'discount', 'advancePaid', 'notes',
+          'jazzCash', 'easypaisa', 'whatsappContact', 'status', 'updatedAtLabel', 'updatedAt'
+        ])
+        && data.invoiceNumber is string && data.invoiceNumber.size() >= 1 && data.invoiceNumber.size() <= 60
+        && isValidOptionalString(data, 'date', 40)
+        && isValidOptionalString(data, 'studioSubtitle', 160)
+        && isValidOptionalString(data, 'clientName', 120)
+        && isValidOptionalString(data, 'businessName', 160)
+        && isValidOptionalString(data, 'phone', 40)
+        && isValidOptionalString(data, 'address', 300)
+        && isValidOptionalString(data, 'websitePackage', 160)
+        && isValidOptionalString(data, 'extraServices', 400)
+        && isValidOptionalString(data, 'domain', 160)
+        && isValidOptionalString(data, 'deliveryDate', 40)
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 100000000
+        && data.discount is number && data.discount >= 0 && data.discount <= 100000000
+        && data.advancePaid is number && data.advancePaid >= 0 && data.advancePaid <= 100000000
+        && isValidOptionalString(data, 'notes', 1200)
+        && isValidOptionalString(data, 'jazzCash', 120)
+        && isValidOptionalString(data, 'easypaisa', 120)
+        && isValidOptionalString(data, 'whatsappContact', 60)
+        && data.status in ['PARTIALLY PAID', 'FULLY PAID', 'Unpaid', 'Advance Paid', 'Paid']
+        && isValidOptionalString(data, 'updatedAtLabel', 40)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudioSettings(data) {
+      return data.keys().hasAll(['phoneDisplay', 'whatsappNumber', 'email', 'updatedAt'])
+        && data.keys().hasOnly([
+          'phoneDisplay', 'whatsappNumber', 'email', 'tagline',
+          'facebook', 'instagram', 'tiktok', 'updatedAt'
+        ])
+        && data.phoneDisplay is string && data.phoneDisplay.size() >= 7 && data.phoneDisplay.size() <= 30
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 7 && data.whatsappNumber.size() <= 30
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && isValidOptionalString(data, 'tagline', 200)
+        && isValidOptionalString(data, 'facebook', 300)
+        && isValidOptionalString(data, 'instagram', 300)
+        && isValidOptionalString(data, 'tiktok', 300)
+        && data.updatedAt is timestamp;
+    }
+
+    // Contact Inquiries (PII — private to verified admin only)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'New'
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Public Client Reviews (admin moderates deletes)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if resource.data.rating >= 1 && resource.data.rating <= 5;
+      allow create: if isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // Studio Invoices (PII — strictly verified admin only)
+    match /invoices/{invoiceId} {
+      allow get: if isValidId(invoiceId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(invoiceId)
+        && isValidInvoice(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(invoiceId)
+        && isValidInvoice(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'invoiceNumber', 'date', 'studioSubtitle', 'clientName', 'businessName',
+          'phone', 'address', 'websitePackage', 'extraServices', 'domain',
+          'deliveryDate', 'totalAmount', 'discount', 'advancePaid', 'notes',
+          'jazzCash', 'easypaisa', 'whatsappContact', 'status', 'updatedAtLabel', 'updatedAt'
+        ]);
+      allow delete: if isValidId(invoiceId) && isAdmin();
+    }
+
+    // Studio Public Settings (read public, write strictly verified admin)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && isValidStudioSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidStudioSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'phoneDisplay', 'whatsappNumber', 'email', 'tagline',
+          'facebook', 'instagram', 'tiktok', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

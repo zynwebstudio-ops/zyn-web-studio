@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Contact form inquiry submitted by a prospective website client.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Completed"]
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "phone", "packageName", "message", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Client review submitted through the public testimonials form.",
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "business": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "projectType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["author", "projectType", "rating", "comment", "createdAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Studio invoice created and managed exclusively by the administrator.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "studioSubtitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "websitePackage": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "extraServices": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "domain": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deliveryDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "advancePaid": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "jazzCash": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "easypaisa": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "whatsappContact": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PARTIALLY PAID", "FULLY PAID", "Unpaid", "Advance Paid", "Paid"]
+        },
+        "updatedAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["invoiceNumber", "totalAmount", "discount", "advancePaid", "status", "updatedAt"]
+    },
+    "StudioSettings": {
+      "title": "StudioSettings",
+      "description": "Public contact details and studio configuration editable by the administrator.",
+      "type": "object",
+      "properties": {
+        "phoneDisplay": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "facebook": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instagram": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tiktok": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["phoneDisplay", "whatsappNumber", "email", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private client inquiries (PII). Public create allowed with validation; read/update/delete restricted strictly to verified admin zynwebstudio@gmail.com."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Client reviews submitted on the public website. Public read and validated create allowed; delete restricted to verified admin zynwebstudio@gmail.com."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Private studio invoices (PII). Strictly restricted to verified admin zynwebstudio@gmail.com."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StudioSettings" },
+      "description": "Public studio contact configuration. Public get allowed; write restricted to verified admin zynwebstudio@gmail.com."
+    }
+  }
+}
