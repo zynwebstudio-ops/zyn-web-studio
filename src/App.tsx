@@ -12,28 +12,30 @@ import { AdminPanel } from './components/AdminPanel';
 import { StudioStoreProvider } from './context/StudioStoreContext';
 import { TermsProvider } from './context/TermsContext';
 
+function checkIsAdminRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/admin' || window.location.hash === '#admin';
+}
+
 export default function App() {
   const [selectedPackage, setSelectedPackage] = useState('');
-  const [isAdminRoute, setIsAdminRoute] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#admin'
-  );
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(checkIsAdminRoute);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setIsAdminRoute(window.location.hash === '#admin');
+    const syncRoute = () => {
+      setIsAdminRoute(checkIsAdminRoute());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
-  const openAdmin = () => {
-    window.location.hash = '#admin';
-    setIsAdminRoute(true);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  };
-
   const closeAdmin = () => {
-    window.location.hash = '';
+    window.history.replaceState({}, '', '/');
     setIsAdminRoute(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -62,7 +64,7 @@ export default function App() {
               <ProcessAndTestimonials />
               <ContactSection selectedPackage={selectedPackage} />
             </main>
-            <Footer onOpenAdmin={openAdmin} />
+            <Footer />
             <FloatingWhatsApp />
           </div>
         )}

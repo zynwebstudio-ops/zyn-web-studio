@@ -3,13 +3,9 @@ import { Mail } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
-import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppSolidIcon } from './Icons';
+import { WhatsAppSolidIcon } from './Icons';
 
-interface FooterProps {
-  onOpenAdmin: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
   const { settings, buildWhatsAppLink } = useStudioStore();
   const { openOrderTerms, openFullPolicy } = useTermsGate();
@@ -36,41 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
               Fast, mobile-friendly, and trusted websites designed for businesses, schools, and
               online stores—delivered in 1–7 days.
             </p>
-            {/* Social Buttons: Facebook, Instagram, TikTok, WhatsApp */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <a
-                href={settings.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow ZYN WEB STUDIO on Facebook"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-[#1877F2] text-slate-200 hover:text-white border border-white/10 hover:border-[#1877F2] text-xs font-medium transition-colors"
-              >
-                <FacebookIcon className="w-4 h-4 shrink-0" />
-                <span>Facebook</span>
-              </a>
-
-              <a
-                href={settings.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow ZYN WEB STUDIO on Instagram"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-[#E1306C] text-slate-200 hover:text-white border border-white/10 hover:border-[#E1306C] text-xs font-medium transition-colors"
-              >
-                <InstagramIcon className="w-4 h-4 shrink-0" />
-                <span>Instagram</span>
-              </a>
-
-              <a
-                href={settings.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow ZYN WEB STUDIO on TikTok"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white text-slate-200 hover:text-slate-950 border border-white/10 hover:border-white text-xs font-medium transition-colors"
-              >
-                <TikTokIcon className="w-4 h-4 shrink-0" />
-                <span>TikTok</span>
-              </a>
-            </div>
+            {/* Social media buttons are temporarily hidden. */}
           </div>
 
           {/* Quick Links */}
@@ -109,15 +71,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Terms &amp; Policies
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Admin Panel
                 </button>
               </li>
             </ul>
