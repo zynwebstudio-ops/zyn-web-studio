@@ -29,8 +29,12 @@ export const Footer: React.FC = () => {
               <span>{STUDIO_INFO.name}</span>
             </a>
             <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
-              We are Zyn Web Studio - A team of designers &amp; developers building fast, modern,
-              and mobile-friendly websites for businesses, brands, and creators.
+              Simple, clean, and mobile-friendly websites for shops, businesses, schools, and
+              online stores. Jhelum, Pakistan.
+            </p>
+            <p className="text-xs text-neutral-500 leading-relaxed max-w-sm">
+              Serving Jhelum, Rawalpindi, Islamabad, Gujrat, Gujranwala, Lahore, Faisalabad &amp;
+              across Pakistan.
             </p>
             {/* Social media buttons are temporarily hidden. */}
           </div>

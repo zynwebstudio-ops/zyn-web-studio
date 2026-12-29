@@ -56,6 +56,47 @@
   }
 }
 
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1.0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroEnter 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-bg-drift {
+  animation: subtleZoom 22s ease-in-out infinite;
+}
+
 @media print {
   body {
     background: #ffffff !important;

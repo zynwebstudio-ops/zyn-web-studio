@@ -3,6 +3,7 @@ import { CheckCircle2, ChevronDown, ChevronUp, MessageSquarePlus, Send, Star } f
 import { ClientReview, PROCESS_STEPS } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { WhatsAppSolidIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 export const ProcessAndTestimonials: React.FC = () => {
   const { reviews, packages, addReview, buildWhatsAppLink } = useStudioStore();
@@ -61,7 +62,7 @@ export const ProcessAndTestimonials: React.FC = () => {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* How It Works — Styled with circular #2D7DFF badges matching reference bottom panel */}
         <div>
-          <div className="max-w-2xl space-y-2.5 mb-10">
+          <Reveal className="max-w-2xl space-y-2.5 mb-10">
             <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
               Process
             </p>
@@ -73,13 +74,13 @@ export const ProcessAndTestimonials: React.FC = () => {
               No complicated process or endless delays—we handle design, mobile optimization, and
               WhatsApp setup smoothly.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PROCESS_STEPS.map((item) => (
+            {PROCESS_STEPS.map((item, idx) => (
+              <Reveal key={item.step} delay={idx * 100} className="flex">
               <div
-                key={item.step}
-                className="bg-[#0A0A0A] border border-white/10 hover:border-[#2D7DFF]/50 rounded-2xl p-6 sm:p-7 space-y-4 transition-colors"
+                className="w-full bg-[#0A0A0A] border border-white/10 hover:border-[#2D7DFF]/55 rounded-2xl p-6 sm:p-7 space-y-4 transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-10 h-10 rounded-full bg-[#2D7DFF] text-white font-display text-sm font-bold flex items-center justify-center tabular-nums">
                   {item.step}
@@ -87,6 +88,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                 <h3 className="font-display font-bold text-lg text-white">{item.title}</h3>
                 <p className="text-sm text-neutral-400 leading-relaxed">{item.description}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -95,7 +97,7 @@ export const ProcessAndTestimonials: React.FC = () => {
         <div className="pt-14 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left: Heading + Submitted Reviews (or honest empty state) */}
-            <div className="lg:col-span-6 space-y-6">
+            <Reveal direction="left" className="lg:col-span-6 space-y-6">
               <div className="space-y-2.5">
                 <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
                   Testimonials
@@ -190,10 +192,10 @@ export const ProcessAndTestimonials: React.FC = () => {
                   )}
                 </div>
               )}
-            </div>
+            </Reveal>
 
             {/* Right: Dark Leave a Review Form */}
-            <div className="lg:col-span-6 bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 sm:p-8">
+            <Reveal direction="right" delay={120} className="lg:col-span-6 bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 sm:p-8">
               <div className="space-y-1.5 mb-6">
                 <h3 className="font-display font-bold text-xl text-white">Write a Review</h3>
                 <p className="text-sm text-neutral-400">
@@ -353,7 +355,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                   <span>Submit Review</span>
                 </button>
               </form>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

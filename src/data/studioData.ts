@@ -135,6 +135,24 @@ export interface PortfolioProject {
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
+    id: 'pakistan-naujawan-party',
+    title: 'Pakistan Naujawan Party',
+    client: 'Official Organization Website',
+    category: 'Premium',
+    packageRef: 'PREMIUM PLAN',
+    deliveryDays: '12-15 Days',
+    summary:
+      'Custom bilingual (English & Urdu) website with member login/register portal, manifesto section, stats overview, and responsive layout.',
+    highlights: [
+      'English / Urdu language toggle',
+      'Member Login & Registration portal',
+      'Mobile-friendly layout with clean navigation',
+    ],
+    outcome: '',
+    variant: 'business',
+    imageUrl: '/assets/aistudio/pnp_portfolio_clean.png',
+  },
+  {
     id: 'noor-threads-store',
     title: 'Clothing & Apparel Store',
     client: 'Online Store Concept',

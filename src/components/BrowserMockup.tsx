@@ -26,13 +26,21 @@ export const BrowserMockup: React.FC<BrowserMockupProps> = ({
       </div>
 
       {/* Rendered miniature website screen or custom uploaded design image */}
-      <div className={`w-full ${heightClass} overflow-hidden relative`}>
+      <div
+        className={`w-full ${heightClass} ${
+          expanded && imageUrl ? 'overflow-y-auto' : 'overflow-hidden'
+        } relative`}
+      >
         {imageUrl ? (
           <img
             src={imageUrl}
             alt={title}
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-top"
+            className={
+              expanded
+                ? 'w-full h-auto block object-top'
+                : 'w-full h-full object-cover object-top'
+            }
           />
         ) : (
           <>

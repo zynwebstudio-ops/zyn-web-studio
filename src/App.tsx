@@ -36,6 +36,22 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (isAdminRoute) {
+      document.title = 'Admin Panel — ZYN WEB STUDIO';
+      if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else {
+      document.title = 'ZYN WEB STUDIO — Website Design in Jhelum & Rawalpindi';
+      if (robotsMeta) {
+        robotsMeta.setAttribute(
+          'content',
+          'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        );
+      }
+    }
+  }, [isAdminRoute]);
+
   const closeAdmin = () => {
     window.history.replaceState({}, '', '/');
     setIsAdminRoute(false);

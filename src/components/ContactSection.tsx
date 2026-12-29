@@ -3,6 +3,7 @@ import { CheckCircle2, Clock, Mail, Send } from 'lucide-react';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 interface ContactSectionProps {
   selectedPackage: string;
@@ -95,7 +96,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Studio Contact Details */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal direction="left" className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
                 Contact
@@ -160,10 +161,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Dark Validated Lead Capture Form */}
-          <div className="lg:col-span-7 bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 sm:p-8">
+          <Reveal direction="right" delay={120} className="lg:col-span-7 bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 sm:p-8">
             {submitted ? (
               <div className="space-y-5 py-4">
                 <div className="w-12 h-12 rounded-full bg-[#2D7DFF]/15 border border-[#2D7DFF]/30 text-[#2D7DFF] flex items-center justify-center">
@@ -328,7 +329,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                 </button>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

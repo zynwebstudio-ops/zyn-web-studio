@@ -12,6 +12,7 @@ import {
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 interface ExtraServiceItem {
   id: string;
@@ -125,7 +126,7 @@ export const ExtraServices: React.FC = () => {
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading & Clear Separate-Charge Notice */}
-        <div className="max-w-2xl mx-auto text-center space-y-3 mb-12 sm:mb-14">
+        <Reveal className="max-w-2xl mx-auto text-center space-y-3 mb-12 sm:mb-14">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
             Paid Add-Ons
           </p>
@@ -136,16 +137,16 @@ export const ExtraServices: React.FC = () => {
           <p className="text-neutral-400 text-sm sm:text-base leading-relaxed pt-1">
             Ye services website ke package me shamil nahi hain, inke alag charges hain.
           </p>
-        </div>
+        </Reveal>
 
         {/* 8 Extra Services Grid (balanced 4x2 on desktop, 2x4 on tablet) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
           {EXTRA_SERVICES.map((service, index) => {
             const Icon = service.icon;
             return (
+              <Reveal key={service.id} delay={(index % 4) * 75} className="flex">
               <article
-                key={service.id}
-                className="group rounded-2xl p-6 sm:p-7 bg-[#0A0A0A] border border-white/10 hover:border-[#2D7DFF]/70 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#2D7DFF]/10"
+                className="group w-full rounded-2xl p-6 sm:p-7 bg-[#0A0A0A] border border-white/10 hover:border-[#2D7DFF]/70 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2D7DFF]/12"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
@@ -192,6 +193,7 @@ export const ExtraServices: React.FC = () => {
                   </button>
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>

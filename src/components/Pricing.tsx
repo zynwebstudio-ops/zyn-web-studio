@@ -3,6 +3,7 @@ import { ArrowRight, Check, Clock } from 'lucide-react';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 interface PricingProps {
   onSelectPackageForForm: (packageLabel: string) => void;
@@ -22,7 +23,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackageForForm }) => {
       className="py-16 sm:py-24 bg-black text-white border-b border-white/10 scroll-mt-16"
     >
       <div id="pricing" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center space-y-3 mb-12 sm:mb-14">
+        <Reveal className="max-w-2xl mx-auto text-center space-y-3 mb-12 sm:mb-14">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
             Services &amp; Plans
           </p>
@@ -34,7 +35,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackageForForm }) => {
             Chote se bare tak 4 clear plans — apni zaroorat ke mutabiq plan chunein aur seedha
             WhatsApp par order karein.
           </p>
-        </div>
+        </Reveal>
 
         {/* 4 Ordered Plans: Smallest to Largest */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
@@ -43,9 +44,9 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackageForForm }) => {
             const isTopTier = index === packages.length - 1 && !isPopular;
 
             return (
+              <Reveal key={pkg.id} delay={index * 90} className="flex">
               <article
-                key={pkg.id}
-                className={`relative rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 ${
+                className={`relative w-full rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 ${
                   isPopular
                     ? 'bg-[#08101E] text-white border-2 border-[#2D7DFF] shadow-2xl shadow-[#2D7DFF]/15'
                     : isTopTier
@@ -143,6 +144,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPackageForForm }) => {
                   </div>
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>

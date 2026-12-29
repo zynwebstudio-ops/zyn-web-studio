@@ -3,6 +3,7 @@ import { Code2, Layers, Mail, Smartphone, Zap } from 'lucide-react';
 import aboutWorkspaceImg from '../assets/images/agency_about_workspace_1798499083083.jpg';
 import { STUDIO_STATS } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
+import { Reveal } from './Reveal';
 
 const CAPABILITIES = [
   { icon: Layers, label: 'Clean Page Layouts' },
@@ -19,7 +20,7 @@ export const AboutSection: React.FC = () => {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Simple, Honest Studio Intro */}
-          <div className="lg:col-span-6 space-y-6">
+          <Reveal direction="left" className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
                 About
@@ -63,10 +64,10 @@ export const AboutSection: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Clean Dark Workspace Photo with Separate Caption Bar */}
-          <div className="lg:col-span-6 relative">
+          <Reveal direction="right" delay={120} className="lg:col-span-6 relative">
             <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0A0A0A]">
               <div className="relative">
                 <img
@@ -89,18 +90,18 @@ export const AboutSection: React.FC = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2D7DFF] shrink-0" />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Clean 4-Column Highlights Strip */}
         <div className="mt-14 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
-          {STUDIO_STATS.map((stat) => (
-            <div key={stat.label} className="space-y-1">
+          {STUDIO_STATS.map((stat, idx) => (
+            <Reveal key={stat.label} delay={idx * 80} className="space-y-1">
               <div className="font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
                 {stat.value}
               </div>
               <div className="text-xs sm:text-sm text-neutral-400">{stat.label}</div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

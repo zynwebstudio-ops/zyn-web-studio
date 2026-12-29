@@ -5,6 +5,7 @@ import { BrowserMockup } from './BrowserMockup';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
+import { Reveal } from './Reveal';
 
 const FILTER_CATEGORIES: PortfolioCategory[] = [
   'All',
@@ -33,7 +34,7 @@ export const Portfolio: React.FC = () => {
     >
       <div id="portfolio" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Simple, clean section header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-xl space-y-2.5">
             <p className="text-xs font-semibold tracking-[0.2em] text-[#2D7DFF] uppercase">
               Portfolio
@@ -73,7 +74,7 @@ export const Portfolio: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Clean visual-first design grid — one glance, click to open */}
         {visibleProjects.length === 0 ? (
@@ -82,21 +83,23 @@ export const Portfolio: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleProjects.map((project) => (
+            {visibleProjects.map((project, index) => (
+              <Reveal key={project.id} delay={(index % 3) * 85} className="flex">
               <button
-                key={project.id}
                 type="button"
                 onClick={() => setSelectedProject(project)}
-                className="group text-left bg-[#0A0A0A] border border-white/10 rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2D7DFF]/60 hover:shadow-xl hover:shadow-[#2D7DFF]/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D7DFF]"
+                className="group w-full text-left bg-[#0A0A0A] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2D7DFF]/65 hover:shadow-xl hover:shadow-[#2D7DFF]/15 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D7DFF]"
               >
-                <div className="relative">
-                  <BrowserMockup
-                    variant={project.variant}
-                    imageUrl={project.imageUrl}
-                    title={project.title}
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/45 transition-colors flex items-center justify-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2D7DFF] text-white text-xs font-semibold px-4 py-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+                <div className="relative overflow-hidden">
+                  <div className="transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    <BrowserMockup
+                      variant={project.variant}
+                      imageUrl={project.imageUrl}
+                      title={project.title}
+                    />
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/45 transition-colors duration-300 flex items-center justify-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2D7DFF] text-white text-xs font-semibold px-4 py-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-md">
                       <Eye className="w-3.5 h-3.5" />
                       View Design
                     </span>
@@ -113,6 +116,7 @@ export const Portfolio: React.FC = () => {
                   </span>
                 </div>
               </button>
+              </Reveal>
             ))}
           </div>
         )}
@@ -124,11 +128,11 @@ export const Portfolio: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="portfolio-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-[fadeIn_180ms_ease-out]"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-3xl bg-[#0A0A0A] text-white rounded-2xl overflow-hidden shadow-2xl border border-white/15 max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-3xl bg-[#0A0A0A] text-white rounded-2xl overflow-hidden shadow-2xl border border-white/15 max-h-[92vh] overflow-y-auto animate-[slideUp_260ms_cubic-bezier(0.16,1,0.3,1)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative">
