@@ -9,6 +9,7 @@ import { ProcessAndTestimonials } from './components/ProcessAndTestimonials';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { OfferPopup } from './components/OfferPopup';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminLoginGate } from './components/AdminLoginGate';
 import { StudioStoreProvider } from './context/StudioStoreContext';
@@ -93,6 +94,7 @@ export default function App() {
             </main>
             <Footer />
             <FloatingWhatsApp />
+            <OfferPopup />
           </div>
         )}
       </TermsProvider>

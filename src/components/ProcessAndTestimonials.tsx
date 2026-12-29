@@ -8,7 +8,7 @@ import { Reveal } from './Reveal';
 export const ProcessAndTestimonials: React.FC = () => {
   const { reviews, packages, addReview, buildWhatsAppLink } = useStudioStore();
   const [author, setAuthor] = useState('');
-  const [business, setBusiness] = useState('');
+  const [city, setCity] = useState('');
   const [projectType, setProjectType] = useState(packages[1]?.name || 'Standard Plan');
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
@@ -26,21 +26,25 @@ export const ProcessAndTestimonials: React.FC = () => {
       setError('Please enter your name.');
       return;
     }
+    if (!city.trim()) {
+      setError('Please enter your city.');
+      return;
+    }
     if (!comment.trim()) {
       setError('Please write a short review about your experience.');
       return;
     }
 
+    const formattedAuthor = `${author.trim()} - ${city.trim()}`;
     const newReview = addReview({
-      author: author.trim(),
-      business: business.trim() || undefined,
+      author: formattedAuthor,
       projectType,
       rating,
       comment: comment.trim(),
     });
     setLastSubmitted(newReview);
     setAuthor('');
-    setBusiness('');
+    setCity('');
     setRating(5);
     setComment('');
     setError('');
@@ -49,7 +53,6 @@ export const ProcessAndTestimonials: React.FC = () => {
   const buildReviewWhatsAppText = (review: ClientReview) =>
     `Assalam-o-Alaikum ZYN WEB STUDIO! Here is my review:\n` +
     `Name: ${review.author}\n` +
-    (review.business ? `Business: ${review.business}\n` : '') +
     `Project: ${review.projectType}\n` +
     `Rating: ${review.rating}/5 Stars\n` +
     `Review: ${review.comment}`;
@@ -128,7 +131,7 @@ export const ProcessAndTestimonials: React.FC = () => {
                   {visibleReviews.map((item) => (
                     <figure
                       key={item.id}
-                      className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 space-y-3.5"
+                      className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-6 space-y-3"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div
@@ -153,21 +156,15 @@ export const ProcessAndTestimonials: React.FC = () => {
                         )}
                       </div>
 
-                      <blockquote className="text-sm sm:text-[15px] text-neutral-200 leading-relaxed">
+                      <figcaption className="font-display font-bold text-sm sm:text-base text-white">
+                        {item.business && !item.author.includes(' - ')
+                          ? `${item.author} - ${item.business}`
+                          : item.author}
+                      </figcaption>
+
+                      <blockquote className="text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
                         {item.comment}
                       </blockquote>
-
-                      <figcaption className="pt-3 border-t border-white/10 text-xs text-neutral-400 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="font-display font-bold text-sm text-white">
-                          {item.author}
-                        </span>
-                        {item.business && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span>{item.business}</span>
-                          </>
-                        )}
-                      </figcaption>
                     </figure>
                   ))}
 
@@ -274,24 +271,27 @@ export const ProcessAndTestimonials: React.FC = () => {
                         setAuthor(e.target.value);
                         if (error) setError('');
                       }}
-                      placeholder="Enter your name"
+                      placeholder="e.g. Ali Raza"
                       className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
-                      htmlFor="review-business"
+                      htmlFor="review-city"
                       className="block text-sm font-medium text-neutral-200"
                     >
-                      Business / School (Optional)
+                      City <span className="text-[#2D7DFF]">*</span>
                     </label>
                     <input
-                      id="review-business"
+                      id="review-city"
                       type="text"
-                      value={business}
-                      onChange={(e) => setBusiness(e.target.value)}
-                      placeholder="Your business name"
+                      value={city}
+                      onChange={(e) => {
+                        setCity(e.target.value);
+                        if (error) setError('');
+                      }}
+                      placeholder="e.g. Jhelum"
                       className="w-full px-3.5 py-2.5 rounded-lg bg-black border border-white/15 text-white placeholder:text-neutral-500 text-sm focus:border-[#2D7DFF] focus:outline-none focus:ring-1 focus:ring-[#2D7DFF]"
                     />
                   </div>
