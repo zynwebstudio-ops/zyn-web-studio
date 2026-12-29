@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Clock, Mail, Send } from 'lucide-react';
+import { CheckCircle2, Clock, Mail, MapPin, Send } from 'lucide-react';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
@@ -157,6 +157,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                   <div className="text-xs font-medium text-neutral-400">Delivery Turnaround</div>
                   <div className="font-display font-bold text-base text-white">
                     1–7 Working Days
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <span className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-[#2D7DFF] flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </span>
+                <div>
+                  <div className="text-xs font-medium text-neutral-400">Location &amp; Service Areas</div>
+                  <div className="font-display font-bold text-base text-white">
+                    Jhelum, Punjab, Pakistan
+                  </div>
+                  <div className="text-xs text-neutral-400 mt-0.5">
+                    Also serving Gujrat, Rawalpindi, Islamabad &amp; Lahore
                   </div>
                 </div>
               </div>

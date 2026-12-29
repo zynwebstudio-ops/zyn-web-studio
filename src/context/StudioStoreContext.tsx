@@ -40,7 +40,7 @@ const KEYS = {
   projects: 'zyn_studio_projects_v3',
   packages: 'zyn_studio_packages_v2',
   inquiries: 'zyn_studio_inquiries_v1',
-  reviews: 'zyn_web_studio_reviews_v2',
+  reviews: 'zyn_web_studio_reviews_v3',
   settings: 'zyn_studio_settings_v1',
   invoices: 'zyn_studio_invoices_v1',
 } as const;

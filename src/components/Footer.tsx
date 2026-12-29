@@ -33,8 +33,8 @@ export const Footer: React.FC = () => {
               online stores. Jhelum, Pakistan.
             </p>
             <p className="text-xs text-neutral-500 leading-relaxed max-w-sm">
-              Serving Jhelum, Rawalpindi, Islamabad, Gujrat, Gujranwala, Lahore, Faisalabad &amp;
-              across Pakistan.
+              ZYN WEB STUDIO - Website Designer in Jhelum. Serving Jhelum, Gujrat, Islamabad,
+              Lahore, Rawalpindi &amp; across Pakistan.
             </p>
             {/* Social media buttons are temporarily hidden. */}
           </div>
@@ -112,12 +112,15 @@ export const Footer: React.FC = () => {
                   <span>{settings.email}</span>
                 </a>
               </li>
+              <li className="text-neutral-400">
+                Jhelum, Punjab 49600, Pakistan
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-          <p>© {year} {STUDIO_INFO.name}. All rights reserved.</p>
+          <p>© {year} ZYN WEB STUDIO - Website Designer in Jhelum. All rights reserved.</p>
           <p>{settings.tagline}</p>
         </div>
       </div>

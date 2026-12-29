@@ -292,7 +292,7 @@ export const DEFAULT_CLIENT_REVIEWS: ClientReview[] = [
     id: 'rev-ali-raza-gujranwala',
     author: 'Ali Raza - Gujranwala',
     projectType: 'Standard Plan',
-    rating: 5,
+    rating: 4,
     comment:
       'Kaam 5 din me hogya tha jesa bola tha wesa hi bana ke dia shukriya bhai',
     createdAt: '',

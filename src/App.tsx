@@ -42,7 +42,7 @@ export default function App() {
       document.title = 'Admin Panel — ZYN WEB STUDIO';
       if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow');
     } else {
-      document.title = 'ZYN WEB STUDIO — Website Design in Jhelum & Rawalpindi';
+      document.title = 'ZYN WEB STUDIO - Website Designer in Jhelum | Pakistan';
       if (robotsMeta) {
         robotsMeta.setAttribute(
           'content',

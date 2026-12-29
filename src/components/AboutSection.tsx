@@ -45,7 +45,8 @@ export const AboutSection: React.FC = () => {
               <p>
                 We make simple, clean, and mobile-friendly websites for shops, businesses, schools,
                 and online stores. Clear pricing, straightforward work, and direct WhatsApp
-                communication from start to finish.
+                communication from start to finish. Based in Jhelum, we work with clients in
+                Gujrat, Rawalpindi, Islamabad, Lahore, and across Pakistan.
               </p>
             </div>
 
