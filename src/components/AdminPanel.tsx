@@ -52,9 +52,8 @@ interface AdminPanelProps {
 
 const PORTFOLIO_CATEGORIES: Array<Exclude<PortfolioCategory, 'All'>> = [
   'Basic',
-  'Business',
+  'Standard',
   'Premium',
-  'School',
   'Online Store',
 ];
 
@@ -115,8 +114,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [showProjectForm, setShowProjectForm] = useState(false);
   const [projTitle, setProjTitle] = useState('');
   const [projClient, setProjClient] = useState('');
-  const [projCategory, setProjCategory] = useState<Exclude<PortfolioCategory, 'All'>>('Business');
-  const [projPackageRef, setProjPackageRef] = useState('Business Website · Rs. 15,000');
+  const [projCategory, setProjCategory] = useState<Exclude<PortfolioCategory, 'All'>>('Standard');
+  const [projPackageRef, setProjPackageRef] = useState('STANDARD PLAN');
   const [projDelivery, setProjDelivery] = useState('3 Days');
   const [projSummary, setProjSummary] = useState('');
   const [projHighlights, setProjHighlights] = useState('');
@@ -164,8 +163,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setEditingProject(null);
     setProjTitle('');
     setProjClient('');
-    setProjCategory('Business');
-    setProjPackageRef('Business Website · Rs. 15,000');
+    setProjCategory('Standard');
+    setProjPackageRef('STANDARD PLAN');
     setProjDelivery('3 Days');
     setProjSummary('');
     setProjHighlights('');
@@ -1312,7 +1311,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     type="text"
                     value={projPackageRef}
                     onChange={(e) => setProjPackageRef(e.target.value)}
-                    placeholder="Business Website · Rs. 15,000"
+                    placeholder="STANDARD PLAN"
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                   />
                 </div>

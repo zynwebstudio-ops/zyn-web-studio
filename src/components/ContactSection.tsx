@@ -156,7 +156,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedPackage 
                 <div>
                   <div className="text-xs font-medium text-neutral-400">Delivery Turnaround</div>
                   <div className="font-display font-bold text-base text-white">
-                    1–7 Working Days
+                    3–15 Days (By Plan)
                   </div>
                 </div>
               </div>

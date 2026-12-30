@@ -10,9 +10,8 @@ import { Reveal } from './Reveal';
 const FILTER_CATEGORIES: PortfolioCategory[] = [
   'All',
   'Basic',
-  'Business',
+  'Standard',
   'Premium',
-  'School',
   'Online Store',
 ];
 

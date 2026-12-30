@@ -140,8 +140,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onBackToSite, ch
           <div className="flex items-start gap-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-3.5 text-xs text-[#1E3A8A] leading-relaxed">
             <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#0077E6]" />
             <span>
-              Sirf authorized admin account (<strong className="font-semibold">{ADMIN_EMAIL_HINT}</strong>)
-              se hi Admin Panel open hoga.
+              Sirf authorized admin account se hi Admin Panel open hoga.
             </span>
           </div>
 

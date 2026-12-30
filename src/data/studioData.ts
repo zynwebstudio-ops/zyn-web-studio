@@ -1,10 +1,10 @@
 export const STUDIO_INFO = {
   name: 'ZYN WEB STUDIO',
-  tagline: 'Website in 1–7 Days · Fast · Mobile Friendly · Trusted',
+  tagline: 'Fast · Mobile Friendly · Trusted Websites',
   phoneDisplay: '03153600392',
   whatsappNumber: '923153600392',
   email: 'info.zynwebstudio@gmail.com',
-  logoPath: '/assets/aistudio/IMG-20261215-WA9710_540231c0.jpg',
+  logoPath: '/assets/aistudio/zyn_logo_opt.webp',
   coverPath: '/assets/aistudio/IMG-20261227-WA0014_4b7d9269.jpg',
   social: {
     facebook: 'https://www.facebook.com/share/1KsFHqt7sZ/',
@@ -109,7 +109,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
   },
 ];
 
-export type PortfolioCategory = 'All' | 'Basic' | 'Business' | 'Premium' | 'School' | 'Online Store';
+export type PortfolioCategory = 'All' | 'Basic' | 'Standard' | 'Premium' | 'Online Store';
 
 export type MockupVariant =
   | 'ecommerce'
@@ -150,103 +150,79 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
     outcome: '',
     variant: 'business',
-    imageUrl: '/assets/aistudio/pnp_portfolio_clean.png',
+    imageUrl: '/assets/aistudio/pnp_portfolio_opt.webp',
   },
   {
-    id: 'noor-threads-store',
-    title: 'Clothing & Apparel Store',
-    client: 'Online Store Concept',
-    category: 'Online Store',
-    packageRef: 'ONLINE STORE PLAN',
-    deliveryDays: '15 Days',
-    summary: 'Clean e-commerce layout with category browsing, product cards, shopping bag, and WhatsApp order flow.',
-    highlights: [
-      'Men, Women & Seasonal collection layout',
-      'Add to cart & Cash on Delivery checkout flow',
-      'Mobile-friendly product gallery',
-    ],
-    outcome: '',
-    variant: 'ecommerce',
-  },
-  {
-    id: 'al-falah-academy',
-    title: 'School & Academy Website',
-    client: 'Education Concept',
-    category: 'School',
-    packageRef: 'PREMIUM PLAN',
-    deliveryDays: '12-15 Days',
-    summary: 'Simple, structured layout for schools and academies to present admissions, notices, classes, and contact info.',
-    highlights: [
-      'Admissions & fee inquiry section',
-      'Notice board & announcement layout',
-      'Mobile-friendly layout for parents & students',
-    ],
-    outcome: '',
-    variant: 'school',
-  },
-  {
-    id: 'apex-builders-pk',
-    title: 'Construction & Business Site',
-    client: 'Corporate Concept',
-    category: 'Business',
-    packageRef: 'STANDARD PLAN',
-    deliveryDays: '7-10 Days',
-    summary: 'Multi-page business layout designed to present services, completed work, and direct WhatsApp inquiries.',
-    highlights: [
-      'Clean service overview sections',
-      'Project showcase grid',
-      'Contact form & WhatsApp button',
-    ],
-    outcome: '',
-    variant: 'business',
-  },
-  {
-    id: 'aura-dental-studio',
-    title: 'Clinic & Healthcare Website',
-    client: 'Medical Concept',
-    category: 'Premium',
-    packageRef: 'PREMIUM PLAN',
-    deliveryDays: '12-15 Days',
-    summary: 'Calm, professional clinic layout featuring treatment lists, doctor profile section, and appointment inquiries.',
-    highlights: [
-      'Organized treatment & service layout',
-      'Doctor introduction & clinic timings',
-      'Direct WhatsApp appointment button',
-    ],
-    outcome: '',
-    variant: 'clinic',
-  },
-  {
-    id: 'chai-hearth-cafe',
-    title: 'Cafe & Bakery Website',
-    client: 'Food & Local Shop Concept',
+    id: 'personal-portfolio-basic',
+    title: 'Personal Portfolio Website',
+    client: 'Basic Plan Design',
     category: 'Basic',
     packageRef: 'BASIC PLAN',
     deliveryDays: '3-5 Days',
-    summary: 'Minimal single-page design showcasing menu items, store hours, location details, and WhatsApp ordering.',
+    summary:
+      'Clean single-page dark portfolio website with hero intro, about section, skills, project showcase grid, and direct contact links.',
     highlights: [
-      'Easy-to-read mobile menu layout',
-      'Opening hours & address section',
-      'Direct WhatsApp order button',
+      'Mobile-friendly 1-page layout',
+      'About, Skills & Project grid sections',
+      'Direct contact & social links',
+    ],
+    outcome: '',
+    variant: 'business',
+    imageUrl: '/assets/aistudio/portfolio_basic_opt.webp',
+  },
+  {
+    id: 'mughlai-room-restaurant',
+    title: 'The Mughlai Room Restaurant',
+    client: 'Standard Plan Design',
+    category: 'Standard',
+    packageRef: 'STANDARD PLAN',
+    deliveryDays: '7-10 Days',
+    summary:
+      'Complete restaurant & business website with menu categories, signature dishes, story section, customer reviews, and reservation button.',
+    highlights: [
+      'Multi-section menu & dish showcase',
+      'Customer reviews & about story',
+      'Table booking & contact details',
     ],
     outcome: '',
     variant: 'cafe',
+    imageUrl: '/assets/aistudio/portfolio_standard_opt.webp',
   },
   {
-    id: 'horizon-estates',
-    title: 'Real Estate Listing Site',
-    client: 'Property Concept',
+    id: 'prime-estate-premium',
+    title: 'PrimeEstate Real Estate',
+    client: 'Premium Plan Design',
     category: 'Premium',
     packageRef: 'PREMIUM PLAN',
     deliveryDays: '12-15 Days',
-    summary: 'Structured property showcase with clean listing cards, category layout, and quick advisor contact.',
+    summary:
+      'Modern property listing website featuring search filters, featured homes, city explorer cards, trust badges, and direct advisor contact.',
     highlights: [
-      'Residential, commercial & plot card layout',
-      'Clean property detail structure',
-      'WhatsApp inquiry integration',
+      'Property search & category filter bar',
+      'Featured listings & city showcase',
+      'Lead-ready inquiry & call-to-action sections',
     ],
     outcome: '',
     variant: 'realestate',
+    imageUrl: '/assets/aistudio/portfolio_premium_opt.webp',
+  },
+  {
+    id: 'nova-footwear-store',
+    title: 'NOVA Footwear Online Store',
+    client: 'Online Store Plan Design',
+    category: 'Online Store',
+    packageRef: 'ONLINE STORE PLAN',
+    deliveryDays: '15 Days',
+    summary:
+      'Full e-commerce store website with product categories, best sellers grid, shopping cart, promo banners, customer reviews, and newsletter.',
+    highlights: [
+      'Category browsing & product cards',
+      'Shopping bag & checkout-ready layout',
+      'Customer reviews & mobile-responsive design',
+    ],
+    outcome: '',
+    variant: 'ecommerce',
+    imageUrl: '/assets/aistudio/portfolio_store_opt.webp',
   },
 ];
 
@@ -328,7 +304,7 @@ export const PROCESS_STEPS = [
     step: '02',
     title: 'Fast Design & Development',
     description:
-      'We build a clean, mobile-friendly website tailored to your brand and share a live preview within 1–7 days.',
+      'We build a clean, mobile-friendly website tailored to your brand and share a live preview on schedule (3–15 days based on plan).',
   },
   {
     step: '03',
@@ -339,7 +315,7 @@ export const PROCESS_STEPS = [
 ];
 
 export const STUDIO_STATS = [
-  { value: '1–7 Days', label: 'Fast Project Delivery' },
+  { value: '3–15 Days', label: 'Project Delivery Time' },
   { value: '100%', label: 'Mobile-Friendly Layouts' },
   { value: 'Rs. 8,000', label: 'Starting Package Price' },
   { value: 'Direct', label: 'WhatsApp Support' },

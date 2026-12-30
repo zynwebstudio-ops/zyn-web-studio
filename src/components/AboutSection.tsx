@@ -1,6 +1,5 @@
 import React from 'react';
 import { Code2, Layers, Mail, Smartphone, Zap } from 'lucide-react';
-import aboutWorkspaceImg from '../assets/images/agency_about_workspace_1798499083083.jpg';
 import { STUDIO_STATS } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { Reveal } from './Reveal';
@@ -72,8 +71,10 @@ export const AboutSection: React.FC = () => {
             <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0A0A0A]">
               <div className="relative">
                 <img
-                  src={aboutWorkspaceImg}
-                  alt="Zyn Web Studio desk setup with dark monitor and keyboard"
+                  src="/assets/aistudio/about_studio_desk_opt.webp"
+                  alt="Zyn Web Studio PC and coding monitor desk setup"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-[280px] sm:h-[340px] lg:h-[380px] object-cover object-center block"
                 />
                 <div

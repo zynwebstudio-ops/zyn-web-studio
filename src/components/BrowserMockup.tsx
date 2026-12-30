@@ -36,6 +36,8 @@ export const BrowserMockup: React.FC<BrowserMockupProps> = ({
             src={imageUrl}
             alt={title}
             referrerPolicy="no-referrer"
+            loading={expanded ? 'eager' : 'lazy'}
+            decoding="async"
             className={
               expanded
                 ? 'w-full h-auto block object-top'

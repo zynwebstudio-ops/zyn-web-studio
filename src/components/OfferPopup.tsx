@@ -4,7 +4,7 @@ import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
 import { WhatsAppSolidIcon } from './Icons';
 
-const PROMO_IMAGE_PATH = '/assets/aistudio/IMG-20261228-WA0006_0dbae378.jpg';
+const PROMO_IMAGE_PATH = '/assets/aistudio/offer_popup_opt.webp';
 const SESSION_KEY = 'zyn_offer_popup_dismissed_v1';
 
 export const OfferPopup: React.FC = () => {
@@ -88,6 +88,7 @@ export const OfferPopup: React.FC = () => {
           <img
             src={PROMO_IMAGE_PATH}
             alt="ZYN WEB STUDIO — 1st Year Hosting FREE, SSL Security + Maintenance FREE, Sirf Domain Aapke Naam Par Lena Hoga"
+            decoding="async"
             className="w-full h-auto block object-contain"
           />
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import heroWorkspaceImg from '../assets/images/hero_dark_workspace_1798499082633.jpg';
+import heroWorkspaceImg from '../assets/images/hero_dark_workspace_opt.webp';
 import { STUDIO_INFO } from '../data/studioData';
 import { useStudioStore } from '../context/StudioStoreContext';
 import { useTermsGate } from '../context/TermsContext';
@@ -24,6 +24,8 @@ export const Hero: React.FC = () => {
         <img
           src={heroWorkspaceImg}
           alt="ZYN WEB STUDIO dark modern workspace with laptop and monitor"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-right opacity-85 sm:opacity-95 hero-bg-drift"
         />
         <div
@@ -45,6 +47,7 @@ export const Hero: React.FC = () => {
               src={STUDIO_INFO.logoPath}
               alt="ZYN WEB STUDIO logo"
               referrerPolicy="no-referrer"
+              decoding="async"
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover bg-[#2D7DFF] ring-1 ring-[#2D7DFF]/50"
             />
             <div className="space-y-0.5">
