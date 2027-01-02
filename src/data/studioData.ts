@@ -131,6 +131,7 @@ export interface PortfolioProject {
   outcome: string;
   variant: MockupVariant;
   imageUrl?: string;
+  liveUrl?: string;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -142,87 +143,58 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     packageRef: 'PREMIUM PLAN',
     deliveryDays: '12-15 Days',
     summary:
-      'Custom bilingual (English & Urdu) website with member login/register portal, manifesto section, stats overview, and responsive layout.',
+      'Custom bilingual (English & Urdu) website featuring a complete Admin Panel, phone & CNIC verification system, member login/register portal, and responsive mobile-friendly design.',
     highlights: [
-      'English / Urdu language toggle',
-      'Member Login & Registration portal',
-      'Mobile-friendly layout with clean navigation',
+      'Complete Admin Panel for member & content management',
+      'Phone & CNIC Verification System',
+      'Member Login & Registration Portal',
+      'English / Urdu bilingual language toggle',
+      'Manifesto, leadership & stats overview',
     ],
     outcome: '',
     variant: 'business',
     imageUrl: '/assets/aistudio/pnp_portfolio_opt.webp',
+    liveUrl: 'https://pakistannaujawanparty.pk',
   },
   {
-    id: 'personal-portfolio-basic',
-    title: 'Personal Portfolio Website',
-    client: 'Basic Plan Design',
-    category: 'Basic',
-    packageRef: 'BASIC PLAN',
-    deliveryDays: '3-5 Days',
-    summary:
-      'Clean single-page dark portfolio website with hero intro, about section, skills, project showcase grid, and direct contact links.',
-    highlights: [
-      'Mobile-friendly 1-page layout',
-      'About, Skills & Project grid sections',
-      'Direct contact & social links',
-    ],
-    outcome: '',
-    variant: 'business',
-    imageUrl: '/assets/aistudio/portfolio_basic_opt.webp',
-  },
-  {
-    id: 'mughlai-room-restaurant',
-    title: 'The Mughlai Room Restaurant',
-    client: 'Standard Plan Design',
+    id: 'butterfly-asma-art',
+    title: 'Butterfly Asma Art',
+    client: 'Art & Sketch Portfolio Website',
     category: 'Standard',
     packageRef: 'STANDARD PLAN',
     deliveryDays: '7-10 Days',
     summary:
-      'Complete restaurant & business website with menu categories, signature dishes, story section, customer reviews, and reservation button.',
+      'Art & custom sketch website built with smooth full animations, a built-in Admin Panel to manage sketches, and a direct WhatsApp order system for custom portraits.',
     highlights: [
-      'Multi-section menu & dish showcase',
-      'Customer reviews & about story',
-      'Table booking & contact details',
+      'Built-in Admin Panel for gallery & order management',
+      'Full smooth animations across sections',
+      'WhatsApp Order System for custom sketches',
+      'Interactive charcoal & pencil art gallery',
     ],
     outcome: '',
-    variant: 'cafe',
-    imageUrl: '/assets/aistudio/portfolio_standard_opt.webp',
+    variant: 'business',
+    imageUrl: '/assets/aistudio/butterfly_asma_art_opt.webp',
+    liveUrl: 'https://butterflyasmaart.vercel.app',
   },
   {
-    id: 'prime-estate-premium',
-    title: 'PrimeEstate Real Estate',
-    client: 'Premium Plan Design',
-    category: 'Premium',
-    packageRef: 'PREMIUM PLAN',
-    deliveryDays: '12-15 Days',
-    summary:
-      'Modern property listing website featuring search filters, featured homes, city explorer cards, trust badges, and direct advisor contact.',
-    highlights: [
-      'Property search & category filter bar',
-      'Featured listings & city showcase',
-      'Lead-ready inquiry & call-to-action sections',
-    ],
-    outcome: '',
-    variant: 'realestate',
-    imageUrl: '/assets/aistudio/portfolio_premium_opt.webp',
-  },
-  {
-    id: 'nova-footwear-store',
-    title: 'NOVA Footwear Online Store',
-    client: 'Online Store Plan Design',
+    id: 'hina-boutique',
+    title: 'Hina Boutique',
+    client: 'Luxury Clothing Online Store',
     category: 'Online Store',
     packageRef: 'ONLINE STORE PLAN',
     deliveryDays: '15 Days',
     summary:
-      'Full e-commerce store website with product categories, best sellers grid, shopping cart, promo banners, customer reviews, and newsletter.',
+      'Luxury boutique e-commerce website featuring an interactive Suits Hanging Rail system ("The Draped Rail"), full Admin Panel, flip cards for fabric details, and direct WhatsApp ordering.',
     highlights: [
-      'Category browsing & product cards',
-      'Shopping bag & checkout-ready layout',
-      'Customer reviews & mobile-responsive design',
+      'Full Admin Panel for suits & inventory management',
+      'Interactive Suits Hanging Rail System ("The Draped Rail")',
+      'WhatsApp Order System + Add to Bag cart',
+      'Flip cards for fabric, embroidery & stitched pricing',
     ],
     outcome: '',
     variant: 'ecommerce',
-    imageUrl: '/assets/aistudio/portfolio_store_opt.webp',
+    imageUrl: '/assets/aistudio/hina_boutique_opt.webp',
+    liveUrl: 'https://boutique-demo-website-pk.vercel.app',
   },
 ];
 

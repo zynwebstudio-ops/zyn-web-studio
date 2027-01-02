@@ -122,6 +122,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [projOutcome, setProjOutcome] = useState('');
   const [projVariant, setProjVariant] = useState<MockupVariant>('business');
   const [projImageUrl, setProjImageUrl] = useState('');
+  const [projLiveUrl, setProjLiveUrl] = useState('');
 
   // Settings form state
   const [settingsDraft, setSettingsDraft] = useState(settings);
@@ -171,6 +172,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setProjOutcome('');
     setProjVariant('business');
     setProjImageUrl('');
+    setProjLiveUrl('');
     setShowProjectForm(true);
   };
 
@@ -186,6 +188,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setProjOutcome(project.outcome);
     setProjVariant(project.variant);
     setProjImageUrl(project.imageUrl || '');
+    setProjLiveUrl(project.liveUrl || '');
     setShowProjectForm(true);
   };
 
@@ -225,6 +228,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       outcome: projOutcome.trim() || 'Built for speed and mobile conversions.',
       variant: projVariant,
       imageUrl: projImageUrl.trim() || undefined,
+      liveUrl: projLiveUrl.trim() || undefined,
     };
 
     if (editingProject) {
@@ -1334,6 +1338,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   value={projSummary}
                   onChange={(e) => setProjSummary(e.target.value)}
                   placeholder="Describe the website design and key features..."
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-medium text-slate-700">
+                  Live Website URL (Optional)
+                </label>
+                <input
+                  type="url"
+                  value={projLiveUrl}
+                  onChange={(e) => setProjLiveUrl(e.target.value)}
+                  placeholder="https://example.com"
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                 />
               </div>
