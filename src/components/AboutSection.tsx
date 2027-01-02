@@ -75,7 +75,7 @@ export const AboutSection: React.FC = () => {
                   alt="Zyn Web Studio PC and coding monitor desk setup"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-[280px] sm:h-[340px] lg:h-[380px] object-cover object-center block"
+                  className="w-full h-auto aspect-[678/525] object-contain bg-[#0A0A0A] block"
                 />
                 <div
                   aria-hidden="true"
