@@ -37,8 +37,8 @@ import {
 } from '../lib/firebase';
 
 const KEYS = {
-  projects: 'zyn_studio_projects_v7',
-  packages: 'zyn_studio_packages_v2',
+  projects: 'zyn_studio_projects_v10',
+  packages: 'zyn_studio_packages_v3',
   inquiries: 'zyn_studio_inquiries_v1',
   reviews: 'zyn_web_studio_reviews_v3',
   settings: 'zyn_studio_settings_v2',

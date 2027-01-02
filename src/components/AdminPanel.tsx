@@ -54,6 +54,7 @@ const PORTFOLIO_CATEGORIES: Array<Exclude<PortfolioCategory, 'All'>> = [
   'Basic',
   'Standard',
   'Premium',
+  'Premium Plus',
   'Online Store',
 ];
 
@@ -123,6 +124,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [projVariant, setProjVariant] = useState<MockupVariant>('business');
   const [projImageUrl, setProjImageUrl] = useState('');
   const [projLiveUrl, setProjLiveUrl] = useState('');
+  const [projValue, setProjValue] = useState('');
 
   // Settings form state
   const [settingsDraft, setSettingsDraft] = useState(settings);
@@ -173,6 +175,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setProjVariant('business');
     setProjImageUrl('');
     setProjLiveUrl('');
+    setProjValue('');
     setShowProjectForm(true);
   };
 
@@ -189,6 +192,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setProjVariant(project.variant);
     setProjImageUrl(project.imageUrl || '');
     setProjLiveUrl(project.liveUrl || '');
+    setProjValue(project.projectValue || '');
     setShowProjectForm(true);
   };
 
@@ -229,6 +233,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       variant: projVariant,
       imageUrl: projImageUrl.trim() || undefined,
       liveUrl: projLiveUrl.trim() || undefined,
+      projectValue: projValue.trim() || undefined,
     };
 
     if (editingProject) {
@@ -1342,17 +1347,31 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-700">
-                  Live Website URL (Optional)
-                </label>
-                <input
-                  type="url"
-                  value={projLiveUrl}
-                  onChange={(e) => setProjLiveUrl(e.target.value)}
-                  placeholder="https://example.com"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-slate-700">
+                    Live Website URL (Optional)
+                  </label>
+                  <input
+                    type="url"
+                    value={projLiveUrl}
+                    onChange={(e) => setProjLiveUrl(e.target.value)}
+                    placeholder="https://example.com"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-slate-700">
+                    Project Value Tag (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={projValue}
+                    onChange={(e) => setProjValue(e.target.value)}
+                    placeholder="e.g. Rs. 95,000"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
               </div>
 
               <div className="space-y-1">

@@ -12,6 +12,7 @@ const ALL_CATEGORIES: PortfolioCategory[] = [
   'Basic',
   'Standard',
   'Premium',
+  'Premium Plus',
   'Online Store',
 ];
 
@@ -137,29 +138,42 @@ export const Portfolio: React.FC = () => {
                       </p>
                     )}
 
-                    {/* Action buttons: Live View + Details */}
-                    <div className="mt-auto pt-3 border-t border-white/10 flex items-center gap-2.5">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-xs font-semibold transition-colors whitespace-nowrap"
-                        >
-                          <span>Live View</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
+                    {/* Project Value + Action buttons: Live View + Details */}
+                    <div className="mt-auto pt-3 border-t border-white/10 space-y-3">
+                      {project.projectValue && (
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="text-neutral-500 font-medium uppercase tracking-wider">
+                            Project Value
+                          </span>
+                          <span className="font-display font-extrabold text-sm text-white tabular-nums px-2.5 py-0.5 rounded-md bg-[#2D7DFF]/12 border border-[#2D7DFF]/35">
+                            {project.projectValue}
+                          </span>
+                        </div>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className={`${
-                          project.liveUrl ? 'px-4' : 'flex-1 px-4'
-                        } inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-white/20 hover:border-[#2D7DFF] text-neutral-200 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer`}
-                      >
-                        <Eye className="w-3.5 h-3.5 shrink-0" />
-                        <span>Details</span>
-                      </button>
+
+                      <div className="flex items-center gap-2.5">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#2D7DFF] hover:bg-[#1B66E0] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                          >
+                            <span>Live View</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className={`${
+                            project.liveUrl ? 'px-4' : 'flex-1 px-4'
+                          } inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-white/20 hover:border-[#2D7DFF] text-neutral-200 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer`}
+                        >
+                          <Eye className="w-3.5 h-3.5 shrink-0" />
+                          <span>Details</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -212,11 +226,19 @@ export const Portfolio: React.FC = () => {
                     {selectedProject.title}
                   </h3>
                 </div>
-                {selectedProject.packageRef && (
-                  <span className="text-xs font-medium text-neutral-400 sm:text-right shrink-0">
-                    {selectedProject.packageRef}
-                  </span>
-                )}
+                <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+                  {selectedProject.projectValue && (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#2D7DFF]/15 border border-[#2D7DFF]/40 px-3 py-1 rounded-full tabular-nums">
+                      <span className="text-[#9EC4FF] font-medium">Value:</span>
+                      <span>{selectedProject.projectValue}</span>
+                    </span>
+                  )}
+                  {selectedProject.packageRef && (
+                    <span className="text-[11px] font-medium text-neutral-400">
+                      {selectedProject.packageRef}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {selectedProject.summary && (

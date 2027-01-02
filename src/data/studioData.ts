@@ -107,9 +107,40 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     whatsappMessage:
       'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe ONLINE STORE PLAN (Rs. 40,000) order karna hai. Delivery Time: 15 Days. Please details share karein.',
   },
+  {
+    id: 'custom-system-portal',
+    name: 'CUSTOM SYSTEM / PORTAL PLAN',
+    price: 'Starting From Rs. 75,000',
+    numericPrice: 75000,
+    delivery: 'Project Based',
+    summary:
+      'Custom web applications, portals, and full management systems built to fit your exact workflow.',
+    features: [
+      'School / College / Academy Management System',
+      'Hospital / Clinic Appointment + Patient Record System',
+      'Shop / Boutique / Store Management System',
+      'Restaurant / Food Order + Booking System',
+      'Gym / Salon Booking + Member System',
+      'Real Estate / Property Listing System',
+      'Job Portal / CV + Hiring System',
+      'Membership / Party / Organization Portal System',
+      'Admin Panel (Approve / Reject / Data Control)',
+      'User Login + Registration System',
+      'Payment / WhatsApp Order + Notification System',
+      'All Data Save in CSV / Excel + Report System',
+    ],
+    whatsappMessage:
+      'Assalam-o-Alaikum ZYN WEB STUDIO! Mujhe CUSTOM SYSTEM / PORTAL PLAN (Starting From Rs. 75,000) ke baray me details aur quote chahiye.',
+  },
 ];
 
-export type PortfolioCategory = 'All' | 'Basic' | 'Standard' | 'Premium' | 'Online Store';
+export type PortfolioCategory =
+  | 'All'
+  | 'Basic'
+  | 'Standard'
+  | 'Premium'
+  | 'Premium Plus'
+  | 'Online Store';
 
 export type MockupVariant =
   | 'ecommerce'
@@ -132,6 +163,7 @@ export interface PortfolioProject {
   variant: MockupVariant;
   imageUrl?: string;
   liveUrl?: string;
+  projectValue?: string;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -140,7 +172,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'Pakistan Naujawan Party',
     client: 'Official Organization Website',
     category: 'Premium',
-    packageRef: 'PREMIUM PLAN',
+    packageRef: 'CUSTOM PORTAL SYSTEM',
     deliveryDays: '12-15 Days',
     summary:
       'Custom bilingual (English & Urdu) website featuring a complete Admin Panel, phone & CNIC verification system, member login/register portal, and responsive mobile-friendly design.',
@@ -155,18 +187,20 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     variant: 'business',
     imageUrl: '/assets/aistudio/pnp_portfolio_opt.webp',
     liveUrl: 'https://pakistannaujawanparty.pk',
+    projectValue: 'Rs. 175,000',
   },
   {
     id: 'butterfly-asma-art',
     title: 'Butterfly Asma Art',
     client: 'Art & Sketch Portfolio Website',
-    category: 'Standard',
-    packageRef: 'STANDARD PLAN',
+    category: 'Premium Plus',
+    packageRef: 'CUSTOM ANIMATED WEBSITE',
     deliveryDays: '7-10 Days',
     summary:
-      'Art & custom sketch website built with smooth full animations, a built-in Admin Panel to manage sketches, and a direct WhatsApp order system for custom portraits.',
+      'Art & custom sketch website built with smooth full animations, a built-in Admin Panel to manage sketches, an integrated Invoice System, and a direct WhatsApp order system for custom portraits.',
     highlights: [
       'Built-in Admin Panel for gallery & order management',
+      'Integrated Invoice Generation System for client billing',
       'Full smooth animations across sections',
       'WhatsApp Order System for custom sketches',
       'Interactive charcoal & pencil art gallery',
@@ -175,13 +209,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     variant: 'business',
     imageUrl: '/assets/aistudio/butterfly_asma_art_opt.webp',
     liveUrl: 'https://butterflyasmaart.vercel.app',
+    projectValue: 'Rs. 85,000',
   },
   {
     id: 'hina-boutique',
     title: 'Hina Boutique',
     client: 'Luxury Clothing Online Store',
     category: 'Online Store',
-    packageRef: 'ONLINE STORE PLAN',
+    packageRef: 'CUSTOM E-COMMERCE STORE',
     deliveryDays: '15 Days',
     summary:
       'Luxury boutique e-commerce website featuring an interactive Suits Hanging Rail system ("The Draped Rail"), full Admin Panel, flip cards for fabric details, and direct WhatsApp ordering.',
@@ -195,6 +230,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     variant: 'ecommerce',
     imageUrl: '/assets/aistudio/hina_boutique_opt.webp',
     liveUrl: 'https://boutique-demo-website-pk.vercel.app',
+    projectValue: 'Rs. 95,000',
   },
 ];
 
